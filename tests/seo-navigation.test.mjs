@@ -342,7 +342,10 @@ test('los enlaces internos de las rutas compiladas resuelven a archivos y fragme
       await access(join(dist, targetRoute));
       if (fragment) {
         const targetSource = sources.get(targetRoute) ?? await readFile(join(dist, targetRoute), 'utf8');
-        assert.ok(ids(targetSource).has(fragment), `${route}: falta el destino ${href}`);
+        // #project=<id>&page=0 abre un libro del estante: el destino es el proyecto publicado.
+        const project = fragment.match(/^project=([a-z-]+)&(?:amp;)?page=0$/)?.[1];
+        const exists = project ? targetSource.includes(`data-project="${project}"`) : ids(targetSource).has(fragment);
+        assert.ok(exists, `${route}: falta el destino ${href}`);
       }
     }
   }
