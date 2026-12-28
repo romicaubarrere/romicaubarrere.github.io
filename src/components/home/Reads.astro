@@ -1,9 +1,15 @@
 ---
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
+import { sitePath } from '../../utils/urls';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
 const sectionTitle = {es:["Mis ","notas",""],en:["My ","notes",""],pt:["Minhas ","notas",""]}[lang];
+const pressed = {
+  es:{alt:"Panadero que crece de un libro abierto y suelta sus semillas",caption:"un panadero entre las páginas"},
+  en:{alt:"Dandelion growing out of an open book and letting its seeds go",caption:"a dandelion between the pages"},
+  pt:{alt:"Dente-de-leão que cresce de um livro aberto e solta as sementes",caption:"um dente-de-leão entre as páginas"}
+}[lang];
 ---
 
 <section class="reads" id="lecturas">
@@ -13,13 +19,20 @@ const sectionTitle = {es:["Mis ","notas",""],en:["My ","notes",""],pt:["Minhas "
     .reading-notes-layout{grid-template-columns:minmax(0,1fr);align-items:start}
     .notes-panel{position:relative;padding:23px 22px 26px;background:rgba(250,243,228,.34);border:1px dashed rgba(36,31,24,.28);transform:rotate(-.25deg)}
     .notes-panel::before{content:"";position:absolute;top:-10px;left:48px;width:84px;height:23px;background:rgba(207,154,63,.48);transform:rotate(-3deg)}
-    .notes-panel>.hand{margin-bottom:16px!important}
+    .notes-main>.hand{margin-bottom:16px!important}
     .notes-panel .stickies{gap:18px}
     .notes-panel .sticky{min-height:185px;transition:transform .18s ease,box-shadow .18s ease}
     .notes-panel .sticky:first-child{transform:rotate(-1.2deg)}
     .notes-panel .sticky:last-child{transform:rotate(1deg) translateY(9px)}
     .notes-panel .sticky:is(:hover,:focus-visible){transform:rotate(0) translateY(-5px);box-shadow:7px 13px 22px rgba(0,0,0,.19)}
     .notes-personal{margin:20px 0 0;color:var(--ink-soft);line-height:1.6}.reading-ledger-link{display:inline-flex;min-height:44px;align-items:center;margin-top:16px;color:var(--green-dark);text-decoration:underline;text-underline-offset:4px}
+    .notes-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);column-gap:36px;align-items:center}
+    .pressed-page{position:relative;margin:6px 10px 6px 0;padding:24px 22px 16px;background:var(--cream);box-shadow:3px 8px 18px rgba(36,31,24,.2);transform:rotate(2deg)}
+    .pressed-page::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;background:rgba(207,127,106,.5);transform:translateX(-50%) rotate(-3deg)}
+    .pressed-page img{width:100%;height:auto}
+    .pressed-page figcaption{margin-top:8px;text-align:center;font-family:var(--hand);font-size:22px;line-height:1.2;color:var(--ink-soft)}
+    .paw-print{position:absolute;right:14px;bottom:10px;width:24px;height:auto;opacity:.5;transform:rotate(14deg)}
+    @media(max-width:900px){.notes-panel{display:block}.pressed-page{max-width:320px;margin:30px auto 26px;transform:rotate(.6deg)}}
     @media(max-width:760px){.reading-notes-layout{grid-template-columns:1fr}.notes-panel .sticky:last-child{transform:rotate(.4deg)}}
     @media(prefers-reduced-motion:reduce){.sticky-link.is-lifting{animation:none}.reading-ledger-link{transition:none;transform:none!important}.notes-panel .sticky{transition:none;transform:none!important}}
   </style>
@@ -28,6 +41,7 @@ const sectionTitle = {es:["Mis ","notas",""],en:["My ","notes",""],pt:["Minhas "
   </div>
   <div class="rgrid reading-notes-layout">
     <div class="notes-panel reveal">
+      <div class="notes-main">
       <p class="hand" style="font-size:22px;color:var(--ink-soft);margin-bottom:14px">{copy.notes}</p>
       <div class="stickies">
         <a class="sticky sticky-link" href={copy.noteRoutes[0]} aria-label={copy.noteTitles[0]}>
@@ -44,6 +58,12 @@ const sectionTitle = {es:["Mis ","notas",""],en:["My ","notes",""],pt:["Minhas "
       <p class="notes-personal">{copy.languages}</p>
       <p class="notes-personal">{copy.hobby}</p>
       <a class="reading-ledger-link" href={lang === "es" ? "lecturas.html" : `${lang}/lecturas.html`} hreflang={lang}>{({es:"Ver mis últimas lecturas →",en:"See my latest reads →",pt:"Ver minhas últimas leituras →"})[lang]}</a>
+      </div>
+      <figure class="pressed-page">
+        <img src={sitePath('images/estudio/panadero.svg')} width="556" height="412" alt={pressed.alt} loading="lazy" decoding="async" />
+        <figcaption>{pressed.caption}</figcaption>
+      </figure>
+      <img class="paw-print" src={sitePath('images/estudio/huella.svg')} width="64" height="62" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </div>
 
   </div>

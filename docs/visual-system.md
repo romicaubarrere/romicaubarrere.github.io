@@ -24,6 +24,13 @@ solo declaran variables locales cuando describen una pieza concreta.
 - Crema, papel y corcho: superficies físicas y contenido.
 - Dorado: foco, cinta y acentos; no se usa como decoración gratuita.
 
+## Escala y mínimos
+
+Los textos fijos usan 12, 13, 14, 15, 16, 18, 20, 22, 24 o 28px, y ninguno baja de
+12px. Los colores compartidos se usan siempre por su token. Las dos reglas las
+controla `tests/type-and-token-guardrails.test.mjs`. El cuaderno “Ahora me dio por…”
+tiene su propio diseño y queda afuera.
+
 ## Componentes y estados
 
 Los enlaces y controles deben tener foco visible, área táctil suficiente y un
