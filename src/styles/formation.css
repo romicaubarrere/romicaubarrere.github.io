@@ -198,4 +198,4 @@
 :is(.community-topbar,.internal-topbar) nav{min-width:0;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
 :is(.community-topbar,.internal-topbar) nav a{white-space:nowrap;flex-shrink:0}
 @media(max-width:760px){:is(.community-topbar,.internal-topbar){padding-left:8px;gap:4px}:is(.community-topbar,.internal-topbar)>a{margin-top:4px}:is(.community-topbar,.internal-topbar) nav{margin-top:4px}}
-@media(max-width:560px){:is(.community-topbar,.internal-topbar){flex-wrap:wrap}:is(.community-topbar,.internal-topbar) nav{flex-basis:100%;margin-top:0;justify-content:flex-start;flex-wrap:wrap;overflow:visible}:is(.community-topbar,.internal-topbar) nav a{padding:8px 7px;font-size:12px;white-space:normal;max-width:100%}}
+@media(max-width:560px){:is(.community-topbar,.internal-topbar){flex-wrap:wrap}:is(.community-topbar,.internal-topbar) nav{flex-basis:100%;margin-top:0;justify-content:flex-start;flex-wrap:wrap;overflow:visible}:is(.community-topbar,.internal-topbar) nav a{padding:8px 5px;font-size:12px;white-space:normal;max-width:100%}}
