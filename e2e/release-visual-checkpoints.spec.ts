@@ -30,7 +30,7 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     }
     const shelf = page.locator('#proyectos');
     await shelf.scrollIntoViewIfNeeded();
-    await expect(shelf.locator('.spine')).toHaveCount(13);
+    await expect(shelf.locator('.spine')).toHaveCount(15);
     const shelfHeading = shelf.locator('.hd');
     await shelfHeading.scrollIntoViewIfNeeded();
     await expect(shelfHeading).toHaveCSS('opacity', '1');
