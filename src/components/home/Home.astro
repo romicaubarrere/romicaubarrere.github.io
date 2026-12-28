@@ -3,6 +3,7 @@ import About from './About.astro';
 import Chrome from './Chrome.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
+import FinishedProducts from './FinishedProducts.astro';
 import Hero from './Hero.astro';
 import HomeScripts from './HomeScripts.astro';
 import PortfolioCaseStudy from './PortfolioCaseStudy.astro';
@@ -17,6 +18,7 @@ import type { HomeLanguage } from '../../data/home-copy';
 import { projectsFor } from '../../data/projects';
 import { completeProjectsFor } from '../../data/portfolio-projects';
 import { normalizePublishedProjectCopy } from '../../data/project-editorial';
+import { packProjects } from '../../data/pack-projects';
 
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
@@ -30,7 +32,8 @@ const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(l
   <Hero {lang} />
   <CuriosityTeaser {lang} />
   <About {lang} />
-  <ProjectBookcase {lang} {projects} client:load />
+  <FinishedProducts {lang} />
+  <ProjectBookcase {lang} packed={packProjects(projects)} client:load />
   <StudioTransition />
   <PortfolioCaseStudy {lang} />
   <WorkTeaser {lang} />
