@@ -9,6 +9,7 @@ import {
   type TouchEvent as ReactTouchEvent
 } from 'react';
 import type { ProjectBook, ProjectPage, ProjectSectionKey } from '../../data/projects';
+import { unpackProjects } from '../../data/pack-projects';
 import { paginateSection } from './paginate-book';
 
 type TurnDirection = 'next' | 'prev';
@@ -78,7 +79,8 @@ function Page({ page, project }: { page: ProjectPage | null; project: ProjectBoo
   );
 }
 
-export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es' | 'en' | 'pt'; projects: ProjectBook[] }) {
+export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' | 'en' | 'pt'; packed: string }) {
+  const projects = useMemo(() => unpackProjects(packed), [packed]);
   const copy = lang === 'en' ? {
     title: <>My project <em>bookshelf</em></>, hint: 'open a book and turn its pages →', region: 'Scrollable project bookshelf', summaries: 'Project summaries', listTitle: 'Prefer a list? Explore the project summaries', listHint: 'All cases in a compact reading list', open: 'Open case study', shelf: 'there is still room on the shelf', project: 'Project', close: 'Close project', previous: 'previous', next: 'next', arrows: 'use the arrows or ← →'
   } : lang === 'pt' ? {
@@ -168,6 +170,8 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
 
     const targetPages = pagesFor(target.project, lang);
     const nextPage = normalizedPage(target.page, targetPages.length);
+    // Si se llegó desde un enlace de la página, el foco vuelve a ese enlace al cerrar.
+    lastFocusRef.current ??= document.activeElement as HTMLElement | null;
     openedFromPageRef.current = window.history.state?.portfolioProject === true;
     setTurn(null);
     setCurrentId(target.project.id);
