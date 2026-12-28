@@ -44,6 +44,46 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   }
 },
   {
+  id: 'diecinueve',
+  "spineClass": "s3",
+  "spineLabel": "Diecinueve",
+  "ariaLabel": "Abrir proyecto: Diecinueve",
+  "bands": 2,
+  "tag": "Producto propio · juego web · 2026",
+  "color": "#cf9a3f",
+  "title": "Diecinueve",
+  "subtitle": "gobernar un departamento de Uruguay y hacerse cargo",
+  "summary": "Un juego web para gobernar un departamento de Uruguay durante cinco años, con poca plata y decisiones que vuelven. Gratis y sin cuenta.",
+  "sections": {
+    "context": "Vi un simulador argentino de intendencias, MuniSim, y quise uno pensado para Uruguay, con nuestras instituciones, nuestros problemas y nuestro humor. Elegís un departamento, armás tu gabinete y tenés cinco años hasta la elección. Los personajes son inventados.<br><br><a href=\"https://diecinueve-uy.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Jugar a Diecinueve ↗</a>",
+    "challenge": "La primera versión funcionaba y aburría. Los temas se repetían, la plata sobraba y al final no se entendía en qué se había gastado. El desafío fue que cada decisión costara algo, que las consecuencias llegaran después y que las cuentas se entendieran.",
+    "role": "Defino el producto, las reglas, el tono y las prioridades. Lo construyo con IA y pido cambios a partir de lo que encuentro al jugar.",
+    "decisions": "Ninguna opción es perfecta y ningún tema se repite en la misma partida. Se puede hacer trampa, pero deja rastro, y también se puede decir «fui yo». Además leí lo que criticaban quienes jugaban a MuniSim y lo usé para mejorar el mío. Así aparecieron las obras chicas que salen solas, el gabinete que resuelve temas y un costo por guardar plata sin usarla.",
+    "results": "Tiene más de 200 temas, los 19 departamentos, partidas guardadas en la nube y desafíos para jugar con amigos. La dificultad se ajusta con partidas automáticas que muestran si alguna estrategia gana siempre. Recién salió y todavía no tengo datos de uso.",
+    "learnings": "Tenía cada cosa que había pedido y aun así no daban ganas de seguir. Lo que lo cambió no fue sumar más cosas, sino que cada decisión tuviera consecuencias."
+  }
+},
+  {
+  id: 'recetario-familiar',
+  "spineClass": "s5",
+  "spineLabel": "Recetario familiar",
+  "ariaLabel": "Abrir proyecto: Recetario familiar",
+  "bands": 1,
+  "tag": "Producto propio · app web · 2026",
+  "color": "#657249",
+  "title": "Recetario familiar",
+  "subtitle": "que las recetas de casa no se pierdan",
+  "summary": "Una app para que cada familia guarde sus recetas y encuentre qué cocinar con lo que hay en casa. El código es privado; cuatro recetas mías se ven sin cuenta.",
+  "sections": {
+    "context": "Mis recetas empezaron como un documento propio, con las de mi mamá, las que fui probando y las que guardaba de internet. Quise que también fuera un cuaderno compartido, donde cada persona de la familia sume las suyas y cuente cómo le quedaron.<br><br><a href=\"https://recetario-familiar-three.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Ver el recetario ↗</a>",
+    "challenge": "Tenía que ser simple para quien solo quiere leer una receta y cuidar que cada familia vea únicamente lo suyo, usando planes gratuitos.",
+    "role": "Definí el producto, las reglas de contenido y las prioridades, y elegí qué recetas se publican. Lo construyo con IA y reviso cada avance.",
+    "decisions": "<strong>No inventar.</strong> Si a una receta le falta una cantidad o un tiempo, ese dato queda vacío, y las fuentes se nombran. <strong>Privacidad primero.</strong> Cada persona entra con su cuenta y ve solo lo de su familia, y las fotos se guardan sin los metadatos del original. <strong>Cocinar con lo que hay.</strong> Escribís los ingredientes que tenés y la app sugiere recetas comparando nombres, no cantidades.",
+    "results": "La app está publicada, con cuentas por familia, estrellas, opiniones, fotos y sugerencias según ingredientes. En diciembre de 2026 la pasé a otro servicio de datos, porque el plan gratuito anterior pausaba la base si no se usaba y la app dejaba de funcionar.",
+    "learnings": "Un proyecto chico también necesita decisiones de producto. Que algo sea gratis no alcanza si se apaga cuando nadie lo mira, y una receta incompleta pero honesta sirve más que una completa con datos inventados."
+  }
+},
+  {
     id: 'javamoment',
     spineClass: 's1',
     spineLabel: 'JavaMoment',
@@ -217,6 +257,36 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "learnings": "I learned not to accept an automatic fix without understanding what it could break, and to design privacy and verifiable measures first. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">If you are interested, write to me and I will show you a demo with synthetic data.</a>"
   }
 },
+    'diecinueve': {
+  "ariaLabel": "Open project: Diecinueve",
+  "tag": "Own product · web game · 2026",
+  "subtitle": "run a Uruguayan department and own the consequences",
+  "summary": "A web game about running any of Uruguay’s 19 departments for five years, with little money, a local legislature to convince and decisions that come back. Free to play, no account needed. The game is in Spanish.",
+  "sections": {
+    "context": "I came across MuniSim, an Argentine city government simulator, and wanted one designed for Uruguay. Not a copy. I wanted our institutions, our problems and our sense of humor. In Diecinueve (nineteen, the number of departments) you choose a department, put together your cabinet and have five years until the next election. It is fiction and the characters are invented.<br><br><a href=\"https://diecinueve-uy.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Play Diecinueve (in Spanish) ↗</a>",
+    "challenge": "The first version worked and was boring. Topics repeated, there was money to spare and in the end you could not tell where it had gone. The challenge was to make every decision cost something, let consequences show up later and keep the accounts clear.",
+    "role": "I define the product, rules, tone and priorities, and test each version by playing it. I build it with AI. I provide the criteria and the stories, and ask for changes based on what I find while playing.",
+    "decisions": "No option is perfect and no topic repeats within the same game. You can cheat, but it leaves a trail, and you can also say “it was me”. I also read what people criticized about MuniSim and used it to improve mine. That led to small works that run on their own, a cabinet that solves problems and a cost for hoarding money.",
+    "results": "It now has more than 200 topics, all 19 departments with their towns, games of 15 or 30 turns, a history saved in the cloud and challenges to play with friends, where everyone gets the same topics. Difficulty is tuned with automated games that show whether any strategy always wins. It has just launched and I do not have usage data to show yet.",
+    "learnings": "It had everything I had asked for and still did not make me want to keep going. What changed it was not adding more things, but making every decision have consequences."
+  }
+},
+    'recetario-familiar': {
+  "spineLabel": "Family cookbook",
+  "ariaLabel": "Open project: Family cookbook",
+  "tag": "Own product · web app · 2026",
+  "title": "Family cookbook",
+  "subtitle": "so home recipes are not lost",
+  "summary": "An app for each family to keep its recipes, note which ones they have tried and find what to cook with what is at home. The code is private; the home page and four of my recipes can be seen without an account. The app is in Spanish.",
+  "sections": {
+    "context": "My recipes began as a document of my own, with my mother’s, the ones I had been trying and the ones I saved from the internet. I also wanted a shared notebook where everyone in the family adds theirs and says how they turned out.<br><br><a href=\"https://recetario-familiar-three.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">See the cookbook (in Spanish) ↗</a>",
+    "challenge": "A family mixes ages, phones and willingness to use an app. It had to be simple for someone who only wants to read a recipe, while making sure each family sees only its own content. I also limited myself to free plans.",
+    "role": "I defined the product, content rules and priorities, and chose which recipes are published. I build it with AI and review each step.",
+    "decisions": "<strong>No inventing.</strong> If a recipe is missing a quantity or a time, that field stays empty, and sources are named. <strong>Privacy first.</strong> Each person signs in with their own account and sees only their family’s content, and photos are stored without the original metadata. <strong>Cook with what you have.</strong> You write the ingredients you have and the app suggests recipes by comparing names, not quantities.",
+    "results": "The app is live, with family accounts, stars, reviews, photos, tried and to-try recipes, and ingredient-based suggestions. In December 2026 I moved it to another data service, because the previous free plan paused the database when it was not used and the app stopped working.",
+    "learnings": "A small project needs product decisions too. Being free is not enough if it switches off when nobody is looking, and an incomplete but honest recipe is more useful than a complete one with invented data."
+  }
+},
     'social-hub': {
   "ariaLabel": "Open project: Social Hub",
   "tag": "Own product · in development",
@@ -355,6 +425,36 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "decisions": "Comecei pelas regras de privacidade e de medição antes das telas. Escolhi uma arquitetura simples de manter, login com segundo fator, permissões por pessoa no banco de dados e backups criptografados. Qualquer demo usa apenas dados fictícios.",
     "results": "Algo que falhou no caminho foi uma ferramenta de qualidade que marcava o mesmo aviso em quinze partes da aplicação e propunha uma correção que parecia óbvia. Antes de aplicá-la revisamos o que aquele código fazia, e a correção sugerida teria quebrado a forma como o app descarta pedidos que não são mais necessários, com o risco de mostrar informação antiga. Resolvemos com uma mudança mínima que respeita a regra sem alterar o comportamento, e verificamos antes de enviá-la. Ainda está em desenvolvimento, e antes de usá-lo com dados reais falta validar o login de ponta a ponta.",
     "learnings": "Aprendi a não aceitar uma correção automática sem entender o que ela pode quebrar, e a desenhar primeiro a privacidade e o que pode ser verificado. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Se tiver interesse, me escreva e mostro uma demo com dados fictícios.</a>"
+  }
+},
+    'diecinueve': {
+  "ariaLabel": "Abrir projeto: Diecinueve",
+  "tag": "Produto próprio · jogo web · 2026",
+  "subtitle": "governar um departamento do Uruguai e assumir as consequências",
+  "summary": "Um jogo web para governar um departamento do Uruguai durante cinco anos, com pouco dinheiro e decisões que voltam. Grátis, sem conta e em espanhol.",
+  "sections": {
+    "context": "Conheci o MuniSim, um simulador argentino de prefeituras, e quis um pensado para o Uruguai. Não uma cópia. Queria nossas instituições, nossos problemas e nosso humor. No Diecinueve (dezenove, o número de departamentos) você escolhe um departamento, monta seu gabinete e tem cinco anos até a próxima eleição. É ficção e os personagens são inventados.<br><br><a href=\"https://diecinueve-uy.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Jogar Diecinueve (em espanhol) ↗</a>",
+    "challenge": "A primeira versão funcionava e era chata. Os temas se repetiam, sobrava dinheiro e no final não dava para entender em que ele tinha sido gasto. O desafio foi fazer cada decisão custar algo, deixar as consequências para depois e manter as contas claras.",
+    "role": "Defino o produto, as regras, o tom e as prioridades, e testo cada versão jogando. Construo com IA. Dou o critério e as histórias, e peço mudanças a partir do que encontro ao jogar.",
+    "decisions": "Nenhuma opção é perfeita e nenhum tema se repete na mesma partida. Dá para trapacear, mas isso deixa rastro, e também dá para dizer «fui eu». Além disso, li o que as pessoas criticavam no MuniSim e usei para melhorar o meu. Assim surgiram as obras pequenas que saem sozinhas, o gabinete que resolve temas e um custo por guardar dinheiro sem usar.",
+    "results": "Tem mais de 200 temas, os 19 departamentos, partidas salvas na nuvem e desafios para jogar com amigos. A dificuldade é ajustada com partidas automáticas que mostram se alguma estratégia sempre vence. Acabou de sair e ainda não tenho dados de uso para mostrar.",
+    "learnings": "Tinha cada coisa que eu havia pedido e mesmo assim não dava vontade de continuar. O que mudou isso não foi somar mais coisas, e sim fazer cada decisão ter consequências."
+  }
+},
+    'recetario-familiar': {
+  "spineLabel": "Receitas da família",
+  "ariaLabel": "Abrir projeto: Receitas da família",
+  "tag": "Produto próprio · app web · 2026",
+  "title": "Receitas da família",
+  "subtitle": "para que as receitas de casa não se percam",
+  "summary": "Um app para cada família guardar suas receitas, anotar quais já provou e descobrir o que cozinhar com o que tem em casa. O código é privado; a página inicial e quatro receitas minhas podem ser vistas sem conta. O app está em espanhol.",
+  "sections": {
+    "context": "Minhas receitas começaram como um documento próprio, com as da minha mãe, as que fui provando e as que guardava da internet. Quis que também fosse um caderno compartilhado, em que cada pessoa da família soma as suas e conta como ficaram.<br><br><a href=\"https://recetario-familiar-three.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Ver as receitas (em espanhol) ↗</a>",
+    "challenge": "Precisava ser simples para quem só quer ler uma receita e cuidar para que cada família veja apenas o que é seu. Também me limitei a planos gratuitos.",
+    "role": "Defini o produto, as regras de conteúdo e as prioridades, e escolhi quais receitas são publicadas. Construo com IA e reviso cada avanço.",
+    "decisions": "<strong>Não inventar.</strong> Se falta uma quantidade ou um tempo em uma receita, esse dado fica vazio, e as fontes são citadas. <strong>Privacidade primeiro.</strong> Cada pessoa entra com sua conta e vê só o que é da sua família, e as fotos são guardadas sem os metadados do original. <strong>Cozinhar com o que tem.</strong> Você escreve os ingredientes que tem e o app sugere receitas comparando nomes, não quantidades.",
+    "results": "O app está publicado, com contas por família, estrelas, opiniões, fotos, receitas provadas e por provar, e sugestões por ingredientes. Em dezembro de 2026 passei o app para outro serviço de dados, porque o plano gratuito anterior pausava a base sem uso e ele parava de funcionar.",
+    "learnings": "Um projeto pequeno também precisa de decisões de produto. Ser grátis não basta se ele desliga quando ninguém está olhando, e uma receita incompleta mas honesta serve mais do que uma completa com dados inventados."
   }
 },
     'social-hub': {
@@ -520,16 +620,19 @@ const FISICA_ENRICHMENT: Record<Language, Partial<ProjectBook>> = {
 const PROJECT_EVIDENCE: Record<Language, Record<string, string>> = {
   "es": {
     "bajamegas": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/cajito-recorrido.webp\" alt=\"Recorrido por Cajito en el celular: se busca una herramienta, se abre y se cambia el idioma a inglés\" width=\"200\" height=\"407\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Cajito en el celular · búsqueda, accesos rápidos e inglés</figcaption></figure>",
+    "diecinueve": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/diecinueve-carpincho.svg\" alt=\"Ilustración del juego: un carpincho parado bajo la lluvia entre las casas de un pueblo\" width=\"320\" height=\"142\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Uno de los temas · un carpincho vive en la plaza</figcaption></figure>",
     "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-es.svg\" alt=\"Arquitectura de Social Hub. Calendario y borradores. Aprobación y preflight. Simulación de publicación. PostgreSQL · RLS. Publicación real deshabilitada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura de Social Hub · Publicación real deshabilitada</figcaption></figure>",
     "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-es.svg\" alt=\"Arquitectura propuesta de Performance Hub. Next.js · interfaz inicial. Dominio · medición. Adaptadores previstos. PostgreSQL · Supabase previstos. Solo base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura propuesta de Performance Hub · Solo base inicial implementada</figcaption></figure>"
   },
   "en": {
     "bajamegas": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/cajito-recorrido.webp\" alt=\"Walkthrough of Cajito on a phone: searching for a tool, opening it and switching the language to English\" width=\"200\" height=\"407\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Cajito on a phone · search, quick access and English</figcaption></figure>",
+    "diecinueve": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/diecinueve-carpincho.svg\" alt=\"Illustration from the game: a capybara standing in the rain between the houses of a small town\" width=\"320\" height=\"142\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>One of the topics · a capybara lives in the town square</figcaption></figure>",
     "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-en.svg\" alt=\"Social Hub architecture. Calendar and drafts. Approval and preflight. Publishing simulation. PostgreSQL · RLS. Real publishing disabled\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Social Hub architecture · Real publishing disabled</figcaption></figure>",
     "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-en.svg\" alt=\"Proposed Performance Hub architecture. Next.js · initial UI. Domain · measurement. Planned adapters. Planned PostgreSQL · Supabase. Only initial foundation implemented\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Proposed Performance Hub architecture · Only initial foundation implemented</figcaption></figure>"
   },
   "pt": {
     "bajamegas": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/cajito-recorrido.webp\" alt=\"Percurso pelo Cajito no celular: buscar uma ferramenta, abri-la e mudar o idioma para inglês\" width=\"200\" height=\"407\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Cajito no celular · busca, acessos rápidos e inglês</figcaption></figure>",
+    "diecinueve": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/diecinueve-carpincho.svg\" alt=\"Ilustração do jogo: uma capivara parada na chuva entre as casas de uma cidadezinha\" width=\"320\" height=\"142\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Um dos temas · uma capivara mora na praça</figcaption></figure>",
     "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-pt.svg\" alt=\"Arquitetura do Social Hub. Calendário e rascunhos. Aprovação e preflight. Simulação de publicação. PostgreSQL · RLS. Publicação real desativada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura do Social Hub · Publicação real desativada</figcaption></figure>",
     "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-pt.svg\" alt=\"Arquitetura proposta do Performance Hub. Next.js · interface inicial. Domínio · medição. Adaptadores previstos. PostgreSQL · Supabase previstos. Apenas base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura proposta do Performance Hub · Apenas base inicial implementada</figcaption></figure>"
   }
@@ -546,7 +649,7 @@ export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language)
     : ADDITIONAL_PROJECTS_ES.map((project) => ({ ...project, ...EXTRA_TRANSLATIONS[lang][project.id] }));
 
   // Proyectos propios destacados al frente del estante (decisión de Romina, 19/12/2026).
-  const featuredFirst = ['performance-hub', 'social-hub'];
+  const featuredFirst = ['performance-hub', 'social-hub', 'diecinueve', 'recetario-familiar'];
   const all = [...enrichedBase, ...additions];
   const ordered = [
     ...featuredFirst.map(id => all.find(project => project.id === id)).filter((project): project is ProjectBook => Boolean(project)),
