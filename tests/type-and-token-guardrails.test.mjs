@@ -14,7 +14,7 @@ const sources = walk('src')
 
 test('ningún texto del estudio baja de 12px', () => {
   for (const path of sources) {
-    for (const [, size] of readFileSync(path, 'utf8').matchAll(/font-size:([0-9.]+)px/g)) {
+    for (const [, size] of readFileSync(path, 'utf8').matchAll(/font(?:-size)?:(?:[^;}]*?[\s:])?([0-9.]+)px/g)) {
       assert.ok(Number(size) >= 12, `${path}: font-size de ${size}px`);
     }
   }
