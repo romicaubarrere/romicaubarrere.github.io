@@ -157,6 +157,7 @@ test('idioma, locale e indexación son coherentes en toda la salida', async () =
 test('cada familia interna publica un cluster hreflang recíproco en ES, EN y PT', () => {
   const clusters = [
     ['como-trabajo.html', 'en/como-trabajo.html', 'pt/como-trabajo.html'],
+    ['mi-trabajo.html', 'en/mi-trabajo.html', 'pt/mi-trabajo.html'],
     ['comunidad-charlas.html', 'en/comunidad-charlas.html', 'pt/comunidad-charlas.html'],
     ['formacion.html', 'en/formacion.html', 'pt/formacion.html'],
     ['lecturas.html', 'en/lecturas.html', 'pt/lecturas.html']

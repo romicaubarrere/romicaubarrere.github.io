@@ -120,7 +120,7 @@ test('la portada se compone desde módulos Astro con una única isla React', asy
 
 test('las portadas ES, EN y PT comparten arquitectura, casos y contacto', async () => {
   const pages = await Promise.all(['index.html', 'en.html', 'pt.html'].map((name) => readFile(join(dist, name), 'utf8')));
-  const sectionOrder = ['top', 'sobre', 'proyectos', 'forma-de-trabajo', 'ahora-me-dio-por', 'charlas', 'lecturas', 'contacto'];
+  const sectionOrder = ['top', 'sobre', 'eagerworks', 'proyectos', 'forma-de-trabajo', 'ahora-me-dio-por', 'charlas', 'lecturas', 'contacto'];
   for (const html of pages) {
     let last = -1;
     for (const id of sectionOrder) {

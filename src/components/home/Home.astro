@@ -1,5 +1,6 @@
 ---
 import About from './About.astro';
+import EagerworksTeaser from './EagerworksTeaser.astro';
 import Chrome from './Chrome.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
@@ -31,6 +32,7 @@ const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(l
 <main id="main-content" tabindex="-1">
   <Hero {lang} />
   <About {lang} />
+  <EagerworksTeaser {lang} />
   <FinishedProducts {lang} />
   <ProjectBookcase {lang} packed={packProjects(projects)} client:load />
   <StudioTransition />
