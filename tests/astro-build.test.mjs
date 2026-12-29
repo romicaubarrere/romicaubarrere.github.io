@@ -110,7 +110,7 @@ test('la portada se compone desde módulos Astro con una única isla React', asy
 
   assert.match(home, /\.\/Hero\.astro/);
   assert.match(home, /islands\/ProjectBookcase/);
-  assert.match(home, /<ProjectBookcase \{lang\} \{projects\} client:load \/>/);
+  assert.match(home, /<ProjectBookcase \{lang\} packed=\{packProjects\(projects\)\} client:load \/>/);
   assert.doesNotMatch(home, /client:idle/);
   assert.match(page, /layouts\/BaseLayout\.astro/);
   assert.equal((home.match(/client:/g) ?? []).length, 1);

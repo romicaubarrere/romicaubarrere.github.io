@@ -1,0 +1,162 @@
+---
+/* Productos propios contados como objetos sobre la mesa: un mapa desplegado, una ficha de cocina,
+   un calendario y una carpeta. Social Hub y Performance Hub son privados: nunca se enlaza su código.
+   El caso completo sigue en el estante; acá se presentan y se pueden abrir. */
+import type { HomeLanguage } from '../../data/home-copy';
+interface Props { lang?: HomeLanguage }
+const { lang = 'es' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const copy = {
+  es: {
+    title: ['De principio a ', 'fin'], sub: 'cuatro productos míos, pensados de punta a punta; dos ya se pueden usar y dos siguen en desarrollo',
+    newTab: ' (se abre en una nueva pestaña)', read: 'Leer el caso',
+    demo: 'Pedir una demo', state: 'En desarrollo, con código privado.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Planificar, aprobar y medir publicaciones en redes, sabiendo siempre quién aprobó qué.', 'Defino el alcance, los permisos y cuándo algo está listo. Lo construyo con IA y reviso cada avance.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'Mis objetivos, feedback y evidencias de trabajo, para llegar a cada evaluación con hechos.', 'Empecé por la privacidad y por cómo medir bien, antes que por las pantallas.']
+    ],
+    game: {
+      hand: 'empezá por el tuyo', lead: 'Gobernar un departamento de Uruguay durante cinco años, con poca plata y vecinos que se acuerdan de cada promesa.',
+      body: 'Definí las reglas y el tono, junté las historias, lo construí con IA, lo jugué hasta encontrar lo que aburría y lo publiqué.',
+      facts: 'Más de 200 temas, los 19 departamentos y desafíos para jugar con amigos.', cta: 'Jugar a Diecinueve'
+    },
+    book: {
+      name: 'Recetario familiar', lead: 'Las recetas de mi mamá, las mías y las que sume cada familia, en un cuaderno compartido.',
+      body: 'Decidí qué guarda, qué se publica y quién ve cada cosa. Lo construí con IA, lo probé y lo llevé a producción.',
+      facts: 'Cuentas por familia, fotos, opiniones y qué cocinar con lo que hay en casa.', cta: 'Ver el recetario',
+      card: 'Mini cookies con chocolate', oven: ['Horno', '180 °C'], time: ['Cocción', '8 a 10 minutos'], yields: 'Rinde', note: 'la fuente no lo dice, queda en blanco'
+    }
+  },
+  en: {
+    title: ['From start to ', 'finish'], sub: 'four products of mine, thought through end to end; two are ready to use and two are in development',
+    newTab: ' (opens in a new tab)', read: 'Read the case',
+    demo: 'Ask for a demo', state: 'In development, with private code.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Plan, approve and measure social media posts, always knowing who approved what.', 'I define the scope, the permissions and when something is ready. I build it with AI and review each step.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'My goals, feedback and work evidence, so I reach each review with facts.', 'I started with privacy and with how to measure well, before any screens.']
+    ],
+    game: {
+      hand: 'nineteen departments', lead: 'Run a Uruguayan department for five years, with little money and neighbors who remember every promise.',
+      body: 'I defined the rules and the tone, gathered the stories, built it with AI, played it until I found what was boring and published it.',
+      facts: 'More than 200 topics, all 19 departments and challenges to play with friends. In Spanish.', cta: 'Play Diecinueve'
+    },
+    book: {
+      name: 'Family cookbook', lead: 'My mother’s recipes, mine and the ones each family adds, in a shared notebook.',
+      body: 'I decided what it keeps, what is published and who sees what. I built it with AI, tested it and took it to production.',
+      facts: 'Family accounts, photos, reviews and what to cook with what is at home. In Spanish.', cta: 'See the cookbook',
+      card: 'Mini chocolate chip cookies', oven: ['Oven', '180 °C'], time: ['Baking', '8 to 10 minutes'], yields: 'Makes', note: 'the source does not say, left blank'
+    }
+  },
+  pt: {
+    title: ['Do começo ao ', 'fim'], sub: 'quatro produtos meus, pensados de ponta a ponta; dois já podem ser usados e dois estão em desenvolvimento',
+    newTab: ' (abre em uma nova aba)', read: 'Ler o caso',
+    demo: 'Pedir uma demo', state: 'Em desenvolvimento, com código privado.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Planejar, aprovar e medir publicações em redes, sabendo sempre quem aprovou o quê.', 'Defino o escopo, as permissões e quando algo está pronto. Construo com IA e reviso cada avanço.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'Meus objetivos, feedback e evidências de trabalho, para chegar a cada avaliação com fatos.', 'Comecei pela privacidade e por como medir bem, antes das telas.']
+    ],
+    game: {
+      hand: 'dezenove departamentos', lead: 'Governar um departamento do Uruguai durante cinco anos, com pouco dinheiro e vizinhos que lembram de cada promessa.',
+      body: 'Defini as regras e o tom, reuni as histórias, construí com IA, joguei até encontrar o que era chato e publiquei.',
+      facts: 'Mais de 200 temas, os 19 departamentos e desafios para jogar com amigos. Em espanhol.', cta: 'Jogar Diecinueve'
+    },
+    book: {
+      name: 'Receitas da família', lead: 'As receitas da minha mãe, as minhas e as que cada família somar, em um caderno compartilhado.',
+      body: 'Decidi o que ele guarda, o que é publicado e quem vê cada coisa. Construí com IA, testei e levei para produção.',
+      facts: 'Contas por família, fotos, opiniões e o que cozinhar com o que tem em casa. Em espanhol.', cta: 'Ver as receitas',
+      card: 'Mini cookies com chocolate', oven: ['Forno', '180 °C'], time: ['Cozimento', '8 a 10 minutos'], yields: 'Rende', note: 'a fonte não diz, fica em branco'
+    }
+  }
+}[lang];
+---
+<section class="shelfsec worktable" id="de-principio-a-fin" aria-labelledby="worktable-title">
+  <div class="hd reveal">
+    <h2 id="worktable-title">{copy.title[0]}<em>{copy.title[1]}</em></h2>
+    <p>{copy.sub}</p>
+  </div>
+  <div class="table-top">
+    <article class="field-map reveal">
+      <div class="piece-text">
+        <h3>Diecinueve</h3>
+        <p class="lead">{copy.game.lead}</p>
+        <p>{copy.game.body}</p>
+        <p class="facts">{copy.game.facts}</p>
+        <div class="piece-links">
+          <a class="go" href="https://diecinueve-uy.vercel.app/" target="_blank" rel="noopener noreferrer">{copy.game.cta} <span aria-hidden="true">↗</span><span class="sr-only">{copy.newTab}</span></a>
+          <a class="case" href="#project=diecinueve&amp;page=0">{copy.read}<span class="sr-only">: Diecinueve</span></a>
+        </div>
+      </div>
+      <div class="map-art" aria-hidden="true">
+        <img src={`${base}images/estudio/mapa-departamentos.svg`} alt="" width="247" height="267" loading="lazy" />
+        <span class="hand">{copy.game.hand}</span>
+      </div>
+    </article>
+    <article class="kitchen reveal">
+      <div class="recipe-card" aria-hidden="true">
+        <b>{copy.book.card}</b>
+        <span><i>{copy.book.oven[0]}</i>{copy.book.oven[1]}</span>
+        <span><i>{copy.book.time[0]}</i>{copy.book.time[1]}</span>
+        <span><i>{copy.book.yields}</i></span>
+        <em class="hand">{copy.book.note}</em>
+      </div>
+      <div class="piece-text">
+        <h3>{copy.book.name}</h3>
+        <p class="lead">{copy.book.lead}</p>
+        <p>{copy.book.body}</p>
+        <p class="facts">{copy.book.facts}</p>
+        <div class="piece-links">
+          <a class="go" href="https://recetario-familiar-three.vercel.app/" target="_blank" rel="noopener noreferrer">{copy.book.cta} <span aria-hidden="true">↗</span><span class="sr-only">{copy.newTab}</span></a>
+          <a class="case" href="#project=recetario-familiar&amp;page=0">{copy.read}<span class="sr-only">: {copy.book.name}</span></a>
+        </div>
+      </div>
+    </article>
+    <div class="drafts">
+      {copy.drafts.map(([id, name, art, lead, body]) => (
+        <article class={`piece-text draft ${art} reveal`}>
+          <img src={`${base}images/estudio/${art}.svg`} alt="" width="276" height="186" loading="lazy" />
+          <h3>{name}</h3>
+          <p class="lead">{lead}</p>
+          <p>{body}</p>
+          <p class="facts">{copy.state}</p>
+          <div class="piece-links">
+            <a class="go" href={`#project=${id}&page=0`}>{copy.read}<span class="sr-only">: {name}</span></a>
+            <a href="#contacto">{copy.demo}<span class="sr-only">: {name}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:inline>
+.worktable{background:repeating-linear-gradient(1deg,#0000 0 9px,#0001 9px 11px),repeating-linear-gradient(0deg,#0000 0 236px,#0005 236px 239px),var(--wood);scroll-margin-top:72px}
+.worktable .hd p{color:var(--paper)}
+.table-top{max-width:1120px;margin:44px auto 0;padding:0 40px;display:grid;gap:52px}
+.piece-text h3{margin:0 0 12px;font:500 clamp(1.9rem,4vw,3rem)/1.05 var(--serif);color:var(--green-dark)}
+.piece-text p{margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--ink-soft)}
+.piece-text p.lead{font:500 20px/1.4 var(--serif);color:var(--ink)}
+.piece-text p.facts{font-size:14px;font-weight:700;color:var(--ink)}
+.piece-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}
+.piece-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--green-dark)}
+.piece-links .go{padding:0 20px;background:var(--green-dark);color:var(--cream);text-decoration:none;border-radius:4px;box-shadow:2px 3px 0 #0003}
+.piece-links .go:hover{background:var(--green-deep)}
+.piece-links a:focus-visible{outline:var(--focus-ring);outline-offset:4px}
+.field-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:20px;padding:clamp(24px,4vw,52px);background:linear-gradient(90deg,transparent 24.8%,#0001 25%,#fff6 25.3%,transparent 27%,transparent 49.8%,#0002 50%,#fff6 50.3%,transparent 52%,transparent 74.8%,#0001 75%,#fff6 75.3%,transparent 77%),linear-gradient(transparent 49.7%,#0001 50%,#fff6 50.4%,transparent 52%),var(--cream);box-shadow:5px 12px 26px #0006}
+.map-art{position:relative;text-align:center}
+.map-art img{width:min(100%,370px);height:auto}
+.map-art .hand{white-space:nowrap;position:absolute;right:0;top:2%;font-size:24px;line-height:1;color:var(--warm);transform:rotate(5deg)}
+.kitchen{display:grid;grid-template-columns:.85fr 1fr;align-items:center;gap:0;width:min(100%,960px);margin-left:auto}
+.kitchen .piece-text{padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) clamp(24px,4vw,44px) 64px;background:var(--paper);box-shadow:4px 10px 22px #0005}
+.recipe-card{position:relative;z-index:1;margin-right:-34px;padding:18px 24px 14px;background:repeating-linear-gradient(transparent 0 37px,#3c754933 37px 38px) 0 62px,linear-gradient(transparent 58px,var(--rose) 58px 60px,transparent 60px),#fffdf6;box-shadow:3px 9px 18px #0006;transform:rotate(-2.5deg)}
+.recipe-card b{display:block;height:44px;font:600 20px/1.9 var(--serif);color:var(--brick);white-space:nowrap}
+.recipe-card span{display:flex;align-items:end;height:38px;padding-bottom:7px;font-size:15px;color:var(--ink)}
+.recipe-card i{width:96px;font-style:normal;color:var(--ink-soft)}
+.recipe-card em{display:block;height:44px;font-style:normal;font-size:22px;line-height:40px;color:var(--warm);white-space:nowrap}
+.drafts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.draft{position:relative;padding:32px clamp(24px,4vw,40px) 34px;background:var(--cream);box-shadow:4px 10px 22px #0005}
+.draft img{display:block;width:230px;max-width:100%;height:auto;margin:0 0 22px;filter:drop-shadow(2px 4px 5px #0004)}
+.draft h3{font-size:clamp(1.7rem,3vw,2.2rem)}
+.draft.evidencias{margin-top:34px;background:var(--folder)}
+.draft.evidencias:before{content:'';position:absolute;left:0;top:-24px;width:46%;height:25px;background:var(--folder);border-radius:9px 12px 0 0}
+.draft.evidencias p{color:var(--ink)}
+@media(max-width:760px){.drafts{grid-template-columns:minmax(0,1fr)}.table-top{padding:0 20px;gap:40px}.table-top,.field-map,.kitchen{grid-template-columns:minmax(0,1fr)}.map-art{order:-1}.map-art img{width:min(78%,290px)}.map-art .hand{top:auto;bottom:-6px;font-size:20px}.recipe-card{margin:0 10px -20px;transform:rotate(-1.5deg)}.recipe-card b{font-size:18px}.recipe-card em{font-size:16px}.kitchen .piece-text{padding:48px 24px 28px}}
+</style>

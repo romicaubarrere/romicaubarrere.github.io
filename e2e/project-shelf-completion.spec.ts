@@ -5,12 +5,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica trece libros verificables', async ({ page }) => {
+test('WEB-135 · el estante publica quince libros verificables', async ({ page }) => {
   await page.goto(sitePath(''));
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(13);
-  await expect(summaries).toHaveCount(13);
+  await expect(books).toHaveCount(15);
+  await expect(summaries).toHaveCount(15);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
@@ -75,6 +75,30 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog')).toContainText('Performance Hub');
     await expect(page.locator('#proyectos .spine[data-project="performance-hub"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Diecinueve case · ${lang}`, async ({page}) => {
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=diecinueve&page=0');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('Diecinueve');
+    await expect(page.locator('#proyectos .spine[data-project="diecinueve"]')).toHaveCount(1);
+    await page.locator('#bookmodal .bm-nav.next').click();
+    await expect(dialog.locator('a[href="https://diecinueve-uy.vercel.app/"]').first()).toBeVisible();
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Family cookbook case · ${lang}`, async ({page}) => {
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=recetario-familiar&page=0');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(/Recetario familiar|Family cookbook|Receitas da família/);
+    await expect(page.locator('#proyectos .spine[data-project="recetario-familiar"]')).toHaveCount(1);
+    await page.locator('#bookmodal .bm-nav.next').click();
+    await expect(dialog.locator('a[href="https://recetario-familiar-three.vercel.app/"]').first()).toBeVisible();
   });
 }
 

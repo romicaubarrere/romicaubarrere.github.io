@@ -87,7 +87,7 @@ test('la isla React interactiva se hidrata al cargar', async () => {
   const home = await readFile(join(distRoot, 'index.html'), 'utf8');
   const pageSource = await readFile(join(repositoryRoot, 'src', 'components', 'home', 'Home.astro'), 'utf8');
 
-  assert.match(pageSource, /<ProjectBookcase \{lang\} \{projects\} client:load \/>/);
+  assert.match(pageSource, /<ProjectBookcase \{lang\} packed=\{packProjects\(projects\)\} client:load \/>/);
   assert.doesNotMatch(pageSource, /client:idle/);
   assert.match(home, /client="load"/);
 });
