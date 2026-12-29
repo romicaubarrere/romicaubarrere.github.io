@@ -79,7 +79,7 @@ test('CROSS-BROWSER · la portada destaca el cuaderno y separa idiomas de navega
     const highlight = page.locator('#ahora-me-dio-por');
     await expect(highlight).toBeVisible();
     await expect(highlight.locator('a')).toHaveAttribute('href', sitePath('ahora-me-dio-por.html'));
-    await expect(page.locator('.hero + #ahora-me-dio-por')).toHaveCount(1);
+    await expect(page.locator('.hero + #sobre')).toHaveCount(1);
     await expect(page.locator('.nowbook')).toHaveCount(0);
     const languages = page.locator('.language-switcher');
     await expect(languages.locator('.language-flag')).toHaveCount(3);
