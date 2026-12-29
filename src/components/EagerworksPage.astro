@@ -1,0 +1,81 @@
+---
+import { sitePath, siteUrl } from '../utils/urls';
+import Footer from './home/Footer.astro';
+import HomeScripts from './home/HomeScripts.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import PersistentContact from './PersistentContact.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { workCases } from '../data/work-cases';
+import '../styles/home.css';
+
+interface Props { lang?: 'es' | 'en' | 'pt' }
+const { lang = 'es' } = Astro.props;
+const copy = workCases[lang];
+const home = sitePath(lang === 'es' ? '' : `${lang}.html`);
+const spanish = siteUrl('mi-trabajo.html');
+const canonical = lang === 'es' ? spanish : siteUrl(`${lang}/mi-trabajo.html`);
+const alternates = [
+  { lang: 'es', href: spanish }, { lang: 'en', href: siteUrl('en/mi-trabajo.html') },
+  { lang: 'pt', href: siteUrl('pt/mi-trabajo.html') }, { lang: 'x-default', href: spanish }
+];
+---
+<BaseLayout {lang} ogLocale={{ es: 'es_UY', en: 'en_US', pt: 'pt_BR' }[lang]} title={`${copy.page} | Romina Caubarrere`} description={copy.description} {canonical} {alternates}>
+  <LanguageSwitcher current={lang} page="cases" />
+  <a class="skip-link" href="#main-content">{copy.skip}</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-controls="primary-nav" aria-expanded="false"><span>{copy.menu}</span><span class="menu-icon" aria-hidden="true">&#9776;</span></button>
+  <nav class="work-page-nav" id="primary-nav" aria-label={copy.navLabel}>
+    {copy.groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+    <a href={home}>{copy.back}</a>
+  </nav>
+  <main id="main-content" tabindex="-1" class="cases-page">
+    <header class="cases-hero">
+      <p class="hand">{copy.kicker}</p>
+      <h1>{copy.h1[0]}<em>{copy.h1[1]}</em></h1>
+      <p>{copy.intro}</p>
+      <p class="cases-note">{copy.note}</p>
+    </header>
+    {copy.groups.map((group) => (
+      <section class="cases-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        <div class="cases-list">
+          {group.cases.map((item) => (
+            <article id={item.id}>
+              <h3>{item.title}</h3>
+              <dl>
+                <div><dt>{copy.labels[0]}</dt><dd>{item.before}</dd></div>
+                <div><dt>{copy.labels[1]}</dt><dd>{item.did}</dd></div>
+                <div class="changed"><dt>{copy.labels[2]}</dt><dd>{item.after}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+  <PersistentContact {lang} />
+  <Footer {lang} />
+  <HomeScripts />
+</BaseLayout>
+<style is:inline>
+.cases-page{background:var(--paper);color:var(--ink)}
+.cases-hero{padding:clamp(110px,14vw,170px) 40px clamp(56px,8vw,96px);background:var(--green-dark);color:var(--paper)}
+.cases-hero>*{max-width:1040px;margin-inline:auto}
+.cases-hero .hand{margin-block:0 10px;font-size:26px;line-height:1.1;color:var(--gold)}
+.cases-hero h1{margin-block:0 24px;font:500 clamp(2.4rem,6vw,4.6rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--cream);text-wrap:balance}
+.cases-hero h1 em{color:var(--gold)}
+.cases-hero p:not(.hand){font-size:18px;line-height:1.65}
+.cases-hero p:not(.hand)::after{content:none}
+.cases-hero .cases-note{margin-block:18px 0;font-weight:700;color:var(--cream)}
+.cases-group{max-width:1120px;margin:0 auto;padding:clamp(52px,7vw,88px) 40px 0;scroll-margin-top:40px}
+.cases-group:last-of-type{padding-bottom:clamp(64px,8vw,110px)}
+.cases-group h2{margin:0 0 28px;font:500 clamp(1.9rem,4vw,3rem)/1.1 var(--serif);color:var(--green-dark)}
+.cases-list{display:grid;gap:22px}
+.cases-list article{padding:clamp(24px,3.4vw,40px);background:var(--cream);box-shadow:3px 7px 18px #0002;scroll-margin-top:80px}
+.cases-list h3{margin:0 0 20px;font:600 clamp(1.3rem,2.4vw,1.7rem)/1.2 var(--serif);color:var(--ink)}
+.cases-list dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 34px;margin:0}
+.cases-list dt{margin:0 0 6px;font:600 21px/1.2 var(--hand);color:var(--warm)}
+.cases-list dd{margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
+.cases-list .changed dt{color:var(--green-dark)}
+.cases-list .changed dd{font-weight:600;color:var(--ink)}
+@media(max-width:760px){.cases-hero{padding-inline:22px;padding-top:56px}.cases-group{padding-inline:20px}.cases-list dl{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
