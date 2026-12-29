@@ -1,13 +1,20 @@
 ---
-/* Dos productos propios contados como objetos sobre la mesa: un mapa desplegado y una ficha de cocina.
+/* Productos propios contados como objetos sobre la mesa: un mapa desplegado, una ficha de cocina,
+   un calendario y una carpeta. Social Hub y Performance Hub son privados: nunca se enlaza su código.
    El caso completo sigue en el estante; acá se presentan y se pueden abrir. */
 import type { HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const copy = {
   es: {
-    title: ['De principio a ', 'fin'], sub: 'dos productos míos, desde la idea hasta que alguien los puede usar',
+    title: ['De principio a ', 'fin'], sub: 'cuatro productos míos, pensados de punta a punta; dos ya se pueden usar y dos siguen en desarrollo',
     newTab: ' (se abre en una nueva pestaña)', read: 'Leer el caso',
+    demo: 'Pedir una demo', state: 'En desarrollo, con código privado.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Planificar, aprobar y medir publicaciones en redes, sabiendo siempre quién aprobó qué.', 'Defino el alcance, los permisos y cuándo algo está listo. Lo construyo con IA y reviso cada avance.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'Mis objetivos, feedback y evidencias de trabajo, para llegar a cada evaluación con hechos.', 'Empecé por la privacidad y por cómo medir bien, antes que por las pantallas.']
+    ],
     game: {
       hand: 'empezá por el tuyo', lead: 'Gobernar un departamento de Uruguay durante cinco años, con poca plata y vecinos que se acuerdan de cada promesa.',
       body: 'Definí las reglas y el tono, junté las historias, lo construí con IA, lo jugué hasta encontrar lo que aburría y lo publiqué.',
@@ -21,8 +28,13 @@ const copy = {
     }
   },
   en: {
-    title: ['From start to ', 'finish'], sub: 'two products of mine, from the idea to something people can use',
+    title: ['From start to ', 'finish'], sub: 'four products of mine, thought through end to end; two are ready to use and two are in development',
     newTab: ' (opens in a new tab)', read: 'Read the case',
+    demo: 'Ask for a demo', state: 'In development, with private code.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Plan, approve and measure social media posts, always knowing who approved what.', 'I define the scope, the permissions and when something is ready. I build it with AI and review each step.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'My goals, feedback and work evidence, so I reach each review with facts.', 'I started with privacy and with how to measure well, before any screens.']
+    ],
     game: {
       hand: 'nineteen departments', lead: 'Run a Uruguayan department for five years, with little money and neighbors who remember every promise.',
       body: 'I defined the rules and the tone, gathered the stories, built it with AI, played it until I found what was boring and published it.',
@@ -36,8 +48,13 @@ const copy = {
     }
   },
   pt: {
-    title: ['Do começo ao ', 'fim'], sub: 'dois produtos meus, da ideia até algo que as pessoas podem usar',
+    title: ['Do começo ao ', 'fim'], sub: 'quatro produtos meus, pensados de ponta a ponta; dois já podem ser usados e dois estão em desenvolvimento',
     newTab: ' (abre em uma nova aba)', read: 'Ler o caso',
+    demo: 'Pedir uma demo', state: 'Em desenvolvimento, com código privado.',
+    drafts: [
+      ['social-hub', 'Social Hub', 'calendario', 'Planejar, aprovar e medir publicações em redes, sabendo sempre quem aprovou o quê.', 'Defino o escopo, as permissões e quando algo está pronto. Construo com IA e reviso cada avanço.'],
+      ['performance-hub', 'Performance Hub', 'evidencias', 'Meus objetivos, feedback e evidências de trabalho, para chegar a cada avaliação com fatos.', 'Comecei pela privacidade e por como medir bem, antes das telas.']
+    ],
     game: {
       hand: 'dezenove departamentos', lead: 'Governar um departamento do Uruguai durante cinco anos, com pouco dinheiro e vizinhos que lembram de cada promessa.',
       body: 'Defini as regras e o tom, reuni as histórias, construí com IA, joguei até encontrar o que era chato e publiquei.',
@@ -70,7 +87,7 @@ const copy = {
         </div>
       </div>
       <div class="map-art" aria-hidden="true">
-        <svg viewBox="-6 -4 247 267" aria-hidden="true" focusable="false"><path class="m-a" d="M28 77l23 13l22 3l15 4l7-6l1 10l-3 15l-5 5l-3 9l-21-7l-32 10l-2 3l-8-2l-4-5l-5 1l5-11l-5-21l7-5l3-10l-3-5zM101 49l-10-3l-12 9l-17 1l-22-11l-6-6l-3 2l-4-12l10-12l0-7l18 5l7-9l11-1l36 36l-1 15zM217 162l-1 28l7 5l-6 15l-8 8l-3 10l-16 15l-5 1l1-5l-4-2l2 7l-11 6l2-46l5-14l6-5l1-4l9-4l10-11zM58 231l3-11l7-4l-6-10l9 1l12-7l6 3l-1 24l4 4l-4 8l5 7l0 3l-22-6zM132 126l7 5l-1 8l0 5l1 8l13 5l-26 18l-4 0l-23 6l-8-4l0 4l-5 1l-6-10l-7-2l-13-8l-2-3l4-3l11-3l15-6l11 0l14-12l5 1l1-5l11-1z"/><path class="m-b" d="M31 41l2-2l7 6l22 11l17-1l12-9l10 3l8 7l-2 6l-6 3l1 3l-7 11l0 12l-8 6l-14-4l-22-3l-23-13l-8 1l-1-3l7-10l0-16zM176 87l31 20l5 16l20 15l3 5l-3 3l-29-2l-8-1l-1 3l-12-5l-7 2l-5 4l-12 2l-6 8l-12-4l-2-9l0-5l0-9l4-2l9 0l9-8l3-11l8 1l2-5l-2-2l3-13zM107 254l-12 1l-4-4l2-5l6 2l4-2zM5 178l1-16l10-1l3-7l-6-24l9 4l9 2l1-3l32-10l21 7l-5 18l-7 5l-11 3l-4 3l2 3l-7 2l-10-7l-15 1l-5 5l-4 0l1 6l-2-2zM60 162l13 8l7 2l11 23l-1 7l-7-2l-12 7l-9-1l-4-18l-8-12zM126 219l14-26l2-7l5-10l9-1l19 4l8-5l8 6l-4 1l-1 4l-6 4l-2 12l-7 9l-9 8l-2 10l-11 7l-17 5l-3-6z"/><path class="m-c" d="M176 87l-2 3l-3 13l2 2l-5 5l-13-14l-19-3l-11 0l-1-11l-6-3l-2-7l-10-7l-4 3l5-6l2-6l6 0l12-12l15 21l28 11zM232 146l-15 16l-11 4l-10 11l-5 3l-8-6l-8 5l-19-4l-9 1l5-19l8-9l10-1l5-4l20 0l8 1zM136 250l-18-2l-11 6l0-6l-4-2l-4 2l-6-2l-5-7l4-8l1-4l10 0l6-6l17-2l3 15zM4 202l1-24l13-11l2 2l0-6l3 0l5-5l15-1l10 7l7-2l-10 14l8 12l4 18l-25-1l-23-9z"/><path class="m-d" d="M173 250l-19 9l-4-5l-9 1l-5-5l-4-10l17-5l10-7l3-10l9-8l4-6zM58 231l-30 1l-24-30l10-6l23 9l25 1l6 10l-7 4zM80 148l8-27l5-5l3-15l-1-10l-1-8l10-18l12 7l2 7l6 3l2 12l10-1l21 4l11 13l-5-1l-3 11l-9 8l-9 0l-5 2l-5-4l-2 4l-11 1l-1 5l-5-1l-14 12l-11 0zM148 162l0 17l-6 7l-2 7l-14 26l-17 2l-6 6l-9 0l-2 4l-4-4l1-24l2-7l-5-14l5-1l0-4l8 4l23-6l4 0z"/></svg>
+        <img src={`${base}images/estudio/mapa-departamentos.svg`} alt="" width="247" height="267" loading="lazy" />
         <span class="hand">{copy.game.hand}</span>
       </div>
     </article>
@@ -93,6 +110,21 @@ const copy = {
         </div>
       </div>
     </article>
+    <div class="drafts">
+      {copy.drafts.map(([id, name, art, lead, body]) => (
+        <article class={`piece-text draft ${art} reveal`}>
+          <img src={`${base}images/estudio/${art}.svg`} alt="" width="276" height="186" loading="lazy" />
+          <h3>{name}</h3>
+          <p class="lead">{lead}</p>
+          <p>{body}</p>
+          <p class="facts">{copy.state}</p>
+          <div class="piece-links">
+            <a class="go" href={`#project=${id}&page=0`}>{copy.read}<span class="sr-only">: {name}</span></a>
+            <a href="#contacto">{copy.demo}<span class="sr-only">: {name}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 <style is:inline>
@@ -110,8 +142,7 @@ const copy = {
 .piece-links a:focus-visible{outline:var(--focus-ring);outline-offset:4px}
 .field-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:20px;padding:clamp(24px,4vw,52px);background:linear-gradient(90deg,transparent 24.8%,#0001 25%,#fff6 25.3%,transparent 27%,transparent 49.8%,#0002 50%,#fff6 50.3%,transparent 52%,transparent 74.8%,#0001 75%,#fff6 75.3%,transparent 77%),linear-gradient(transparent 49.7%,#0001 50%,#fff6 50.4%,transparent 52%),var(--cream);box-shadow:5px 12px 26px #0006}
 .map-art{position:relative;text-align:center}
-.map-art svg{width:min(100%,370px);height:auto;stroke:var(--cream);stroke-width:2.4;stroke-linejoin:round}
-.m-a{fill:var(--green)}.m-b{fill:var(--gold)}.m-c{fill:var(--sage)}.m-d{fill:var(--rose)}
+.map-art img{width:min(100%,370px);height:auto}
 .map-art .hand{white-space:nowrap;position:absolute;right:0;top:2%;font-size:24px;line-height:1;color:var(--warm);transform:rotate(5deg)}
 .kitchen{display:grid;grid-template-columns:.85fr 1fr;align-items:center;gap:0;width:min(100%,960px);margin-left:auto}
 .kitchen .piece-text{padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) clamp(24px,4vw,44px) 64px;background:var(--paper);box-shadow:4px 10px 22px #0005}
@@ -120,5 +151,12 @@ const copy = {
 .recipe-card span{display:flex;align-items:end;height:38px;padding-bottom:7px;font-size:15px;color:var(--ink)}
 .recipe-card i{width:96px;font-style:normal;color:var(--ink-soft)}
 .recipe-card em{display:block;height:44px;font-style:normal;font-size:22px;line-height:40px;color:var(--warm);white-space:nowrap}
-@media(max-width:760px){.table-top{padding:0 20px;gap:40px}.table-top,.field-map,.kitchen{grid-template-columns:minmax(0,1fr)}.map-art{order:-1}.map-art svg{width:min(78%,290px)}.map-art .hand{top:auto;bottom:-6px;font-size:20px}.recipe-card{margin:0 10px -20px;transform:rotate(-1.5deg)}.recipe-card b{font-size:18px}.recipe-card em{font-size:16px}.kitchen .piece-text{padding:48px 24px 28px}}
+.drafts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.draft{position:relative;padding:32px clamp(24px,4vw,40px) 34px;background:var(--cream);box-shadow:4px 10px 22px #0005}
+.draft img{display:block;width:230px;max-width:100%;height:auto;margin:0 0 22px;filter:drop-shadow(2px 4px 5px #0004)}
+.draft h3{font-size:clamp(1.7rem,3vw,2.2rem)}
+.draft.evidencias{margin-top:34px;background:var(--folder)}
+.draft.evidencias:before{content:'';position:absolute;left:0;top:-24px;width:46%;height:25px;background:var(--folder);border-radius:9px 12px 0 0}
+.draft.evidencias p{color:var(--ink)}
+@media(max-width:760px){.drafts{grid-template-columns:minmax(0,1fr)}.table-top{padding:0 20px;gap:40px}.table-top,.field-map,.kitchen{grid-template-columns:minmax(0,1fr)}.map-art{order:-1}.map-art img{width:min(78%,290px)}.map-art .hand{top:auto;bottom:-6px;font-size:20px}.recipe-card{margin:0 10px -20px;transform:rotate(-1.5deg)}.recipe-card b{font-size:18px}.recipe-card em{font-size:16px}.kitchen .piece-text{padding:48px 24px 28px}}
 </style>
