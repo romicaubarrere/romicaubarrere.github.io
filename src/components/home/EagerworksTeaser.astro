@@ -1,0 +1,32 @@
+---
+import '../../styles/home-stories.css';
+import { workCases } from '../../data/work-cases';
+import { localizedPath, type HomeLanguage } from '../../data/home-copy';
+interface Props { lang?: HomeLanguage }
+const { lang = 'es' } = Astro.props;
+const copy = workCases[lang];
+const featured = copy.groups.flatMap((group) => group.cases).filter((item) => item.featured);
+const page = localizedPath(lang, 'mi-trabajo.html');
+---
+<section class="shelfsec work-stories" id="eagerworks" aria-labelledby="work-stories-title">
+  <div class="hd reveal">
+    <h2 id="work-stories-title">{copy.home.title[0]}<em>{copy.home.title[1]}</em></h2>
+    <p>{copy.home.sub}</p>
+  </div>
+  <div class="story-row">
+    {featured.map((item) => (
+      <article class="reveal">
+        <h3>{item.title}</h3>
+        <p>{item.before}</p>
+        <p>{item.did}</p>
+        <p class="story-after">{item.after}</p>
+      </article>
+    ))}
+  </div>
+  <a class="offers-link" href={page}>{copy.home.link} <span aria-hidden="true">&rarr;</span></a>
+</section>
+<style is:inline>
+.work-stories{background:var(--paper);color:var(--ink);scroll-margin-top:72px}
+.work-stories .hd h2{color:var(--ink)}.work-stories .hd h2 em{color:var(--green)}.work-stories .hd p,.story-row p{color:var(--ink-soft)}
+.work-stories .offers-link{display:block;width:max-content;margin:0 auto}
+</style>
