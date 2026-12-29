@@ -314,10 +314,10 @@ test('la navegación principal refleja el recorrido aprobado de la portada', () 
 
   const links = [...nav[1].matchAll(/href="(#[^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(links, [
-    '#ahora-me-dio-por',
     '#sobre',
     '#proyectos',
     '#forma-de-trabajo',
+    '#ahora-me-dio-por',
     '#charlas',
     '#lecturas',
     '#contacto'
@@ -332,10 +332,10 @@ test('la navegación principal refleja el recorrido aprobado de la portada', () 
 test('las secciones de la portada siguen el orden aprobado', () => {
   const sectionOrder = [
     'top',
-    'ahora-me-dio-por',
     'sobre',
     'proyectos',
     'forma-de-trabajo',
+    'ahora-me-dio-por',
     'charlas',
     'lecturas',
     'contacto'

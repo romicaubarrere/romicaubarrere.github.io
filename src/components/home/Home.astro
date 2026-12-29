@@ -30,7 +30,6 @@ const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(l
 <LanguageSwitcher current={lang} />
 <main id="main-content" tabindex="-1">
   <Hero {lang} />
-  <CuriosityTeaser {lang} />
   <About {lang} />
   <FinishedProducts {lang} />
   <ProjectBookcase {lang} packed={packProjects(projects)} client:load />
@@ -38,6 +37,7 @@ const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(l
   <PortfolioCaseStudy {lang} />
   <WorkTeaser {lang} />
   <StudioTransition />
+  <CuriosityTeaser {lang} />
   <Talks {lang} />
   <Reads {lang} />
   <StudioTransition />
