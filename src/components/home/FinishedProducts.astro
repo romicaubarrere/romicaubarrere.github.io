@@ -1,5 +1,5 @@
 ---
-/* Productos propios contados como objetos sobre la mesa: un mapa desplegado, una ficha de cocina,
+/* habITar (proyecto final, en equipo) abre la mesa como un plano. Después, productos propios contados como objetos: un mapa desplegado, una ficha de cocina,
    un calendario y una carpeta. Social Hub y Performance Hub son privados: nunca se enlaza su código.
    El caso completo sigue en el estante; acá se presentan y se pueden abrir. */
 import type { HomeLanguage } from '../../data/home-copy';
@@ -8,9 +8,14 @@ const { lang = 'es' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const copy = {
   es: {
-    title: ['De principio a ', 'fin'], sub: 'cuatro productos míos, pensados de punta a punta; dos ya se pueden usar y dos siguen en desarrollo',
+    title: ['De principio a ', 'fin'], sub: 'mi proyecto final de carrera, hecho en equipo, y cuatro productos míos',
     newTab: ' (se abre en una nueva pestaña)', read: 'Leer el caso',
     demo: 'Pedir una demo', state: 'En desarrollo, con código privado.',
+    coop: {
+      lead: 'Una plataforma para que una cooperativa de vivienda deje de manejarse entre WhatsApp, planillas y papel.',
+      body: 'Fuimos tres. Lideré el relevamiento, el prototipo, el producto y la gestión, además del testing manual. Primero escuchamos a los cooperativistas y después construimos.',
+      stats: [['63', 'requisitos imprescindibles'], ['226', 'casos de prueba manuales'], ['+2.700', 'pruebas automatizadas']], cta: 'Ver el prototipo', hand: '46 semanas, del relevamiento a la defensa final'
+    },
     drafts: [
       ['social-hub', 'Social Hub', 'calendario', 'Planificar, aprobar y medir publicaciones en redes, sabiendo siempre quién aprobó qué.', 'Defino el alcance, los permisos y cuándo algo está listo. Reviso cada avance.'],
       ['performance-hub', 'Performance Hub', 'evidencias', 'Mis objetivos, feedback y evidencias de trabajo, para llegar a cada evaluación con hechos.', 'Empecé por la privacidad y por cómo medir bien, antes que por las pantallas.']
@@ -28,9 +33,14 @@ const copy = {
     }
   },
   en: {
-    title: ['From start to ', 'finish'], sub: 'four products of mine, thought through end to end; two are ready to use and two are in development',
+    title: ['From start to ', 'finish'], sub: 'my final degree project, built as a team, and four products of my own',
     newTab: ' (opens in a new tab)', read: 'Read the case',
     demo: 'Ask for a demo', state: 'In development, with private code.',
+    coop: {
+      lead: 'A platform so a housing cooperative no longer has to run on WhatsApp, spreadsheets and paper.',
+      body: 'We were a team of three. I led research, prototyping, product and project management, as well as manual testing. We listened to the cooperative’s members first and built afterwards.',
+      stats: [['63', 'must-have requirements'], ['226', 'manual test cases'], ['2,700+', 'automated tests']], cta: 'See the prototype', hand: '46 weeks, from research to the final defense'
+    },
     drafts: [
       ['social-hub', 'Social Hub', 'calendario', 'Plan, approve and measure social media posts, always knowing who approved what.', 'I define the scope, the permissions and when something is ready. I review each step.'],
       ['performance-hub', 'Performance Hub', 'evidencias', 'My goals, feedback and work evidence, so I reach each review with facts.', 'I started with privacy and with how to measure well, before any screens.']
@@ -48,9 +58,14 @@ const copy = {
     }
   },
   pt: {
-    title: ['Do começo ao ', 'fim'], sub: 'quatro produtos meus, pensados de ponta a ponta; dois já podem ser usados e dois estão em desenvolvimento',
+    title: ['Do começo ao ', 'fim'], sub: 'meu projeto final da graduação, feito em equipe, e quatro produtos meus',
     newTab: ' (abre em uma nova aba)', read: 'Ler o caso',
     demo: 'Pedir uma demo', state: 'Em desenvolvimento, com código privado.',
+    coop: {
+      lead: 'Uma plataforma para que uma cooperativa habitacional deixe de depender de WhatsApp, planilhas e papel.',
+      body: 'Éramos três. Liderei a pesquisa, o protótipo, o produto e a gestão, além dos testes manuais. Primeiro ouvimos os cooperativistas e depois construímos.',
+      stats: [['63', 'requisitos essenciais'], ['226', 'casos de teste manuais'], ['+2.700', 'testes automatizados']], cta: 'Ver o protótipo', hand: '46 semanas, da pesquisa à defesa final'
+    },
     drafts: [
       ['social-hub', 'Social Hub', 'calendario', 'Planejar, aprovar e medir publicações em redes, sabendo sempre quem aprovou o quê.', 'Defino o escopo, as permissões e quando algo está pronto. Reviso cada avanço.'],
       ['performance-hub', 'Performance Hub', 'evidencias', 'Meus objetivos, feedback e evidências de trabalho, para chegar a cada avaliação com fatos.', 'Comecei pela privacidade e por como medir bem, antes das telas.']
@@ -75,6 +90,22 @@ const copy = {
     <p>{copy.sub}</p>
   </div>
   <div class="table-top">
+    <article class="blueprint reveal">
+      <div class="piece-text">
+        <h3>habITar</h3>
+        <p class="lead">{copy.coop.lead}</p>
+        <p>{copy.coop.body}</p>
+        <div class="piece-links">
+          <a class="go" href="#project=habitar&amp;page=0">{copy.read}<span class="sr-only">: habITar</span></a>
+          <a href="https://habitar-digit.lovable.app/" target="_blank" rel="noopener noreferrer">{copy.coop.cta} <span aria-hidden="true">↗</span><span class="sr-only">{copy.newTab}</span></a>
+        </div>
+      </div>
+      <div class="plan-art">
+        <img src={`${base}images/estudio/plano-cooperativa.svg`} alt="" width="360" height="230" loading="lazy" />
+        <p class="hand">{copy.coop.hand}</p>
+      </div>
+      <ul class="plan-stats">{copy.coop.stats.map(([n, label]) => <li><b>{n}</b> {label}</li>)}</ul>
+    </article>
     <article class="field-map reveal">
       <div class="piece-text">
         <h3>Diecinueve</h3>
@@ -141,6 +172,15 @@ const copy = {
 .piece-links .go:hover{background:var(--green-deep)}
 .piece-links a:focus-visible{outline:var(--focus-ring);outline-offset:4px}
 .field-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:20px;padding:clamp(24px,4vw,52px);background:linear-gradient(90deg,transparent 24.8%,#0001 25%,#fff6 25.3%,transparent 27%,transparent 49.8%,#0002 50%,#fff6 50.3%,transparent 52%,transparent 74.8%,#0001 75%,#fff6 75.3%,transparent 77%),linear-gradient(transparent 49.7%,#0001 50%,#fff6 50.4%,transparent 52%),var(--cream);box-shadow:5px 12px 26px #0006}
+.blueprint{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:28px 44px;padding:clamp(24px,4vw,52px);background:var(--green-dark);outline:1px solid #faf3e455;outline-offset:-14px;box-shadow:5px 12px 26px #0006}
+.blueprint .piece-text h3,.blueprint .piece-text p.lead,.blueprint .piece-links a{color:var(--cream)}
+.blueprint .piece-text p{color:var(--paper)}
+.blueprint .piece-links .go{background:var(--gold);color:var(--ink)}
+.blueprint .piece-links .go:hover{background:#e1ad55}
+.plan-art{text-align:center}.plan-art img{width:min(100%,420px);height:auto}
+.plan-art .hand{margin:10px 0 0;font-size:22px;line-height:1.1;color:var(--gold)}
+.plan-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:22px 0 0;list-style:none;border-top:1px dashed #faf3e477;color:var(--paper);font-size:15px;line-height:1.4}
+.plan-stats b{display:block;font:500 clamp(1.9rem,4vw,2.8rem)/1.1 var(--serif);color:var(--cream)}
 .map-art{position:relative;text-align:center}
 .map-art img{width:min(100%,370px);height:auto}
 .map-art .hand{white-space:nowrap;position:absolute;right:0;top:2%;font-size:24px;line-height:1;color:var(--warm);transform:rotate(5deg)}
@@ -158,5 +198,5 @@ const copy = {
 .draft.evidencias{margin-top:34px;background:var(--folder)}
 .draft.evidencias:before{content:'';position:absolute;left:0;top:-24px;width:46%;height:25px;background:var(--folder);border-radius:9px 12px 0 0}
 .draft.evidencias p{color:var(--ink)}
-@media(max-width:760px){.drafts{grid-template-columns:minmax(0,1fr)}.table-top{padding:0 20px;gap:40px}.table-top,.field-map,.kitchen{grid-template-columns:minmax(0,1fr)}.map-art{order:-1}.map-art img{width:min(78%,290px)}.map-art .hand{top:auto;bottom:-6px;font-size:20px}.recipe-card{margin:0 10px -20px;transform:rotate(-1.5deg)}.recipe-card b{font-size:18px}.recipe-card em{font-size:16px}.kitchen .piece-text{padding:48px 24px 28px}}
+@media(max-width:760px){.drafts{grid-template-columns:minmax(0,1fr)}.table-top{padding:0 20px;gap:40px}.table-top,.field-map,.kitchen,.blueprint{grid-template-columns:minmax(0,1fr)}.blueprint{padding:34px 28px}.plan-stats{grid-template-columns:minmax(0,1fr);gap:10px}.plan-stats li{display:grid;grid-template-columns:96px 1fr;align-items:baseline}.map-art{order:-1}.map-art img{width:min(78%,290px)}.map-art .hand{top:auto;bottom:-6px;font-size:20px}.recipe-card{margin:0 10px -20px;transform:rotate(-1.5deg)}.recipe-card b{font-size:18px}.recipe-card em{font-size:16px}.kitchen .piece-text{padding:48px 24px 28px}}
 </style>
