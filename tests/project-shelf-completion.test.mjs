@@ -52,3 +52,13 @@ test('WEB-135 mantiene paridad de contenido en inglés y portugués', () => {
   }
   assert.match(catalog, /FISICA_ENRICHMENT: Record<Language/);
 });
+
+test('Social Hub presenta su uso de diciembre de 2026 en las tres lenguas, sin enlaces al repositorio privado', async () => {
+  for (const [lang, label] of [['es','En uso · diciembre de 2026'],['en','In use · December 2026'],['pt','Em uso · dezembro de 2026']]) {
+    const evidence = await readFile(new URL('../public/images/project-evidence/social-'+lang+'.svg', import.meta.url), 'utf8');
+    assert.ok(evidence.includes(label));
+    assert.ok(catalog.includes(label));
+  }
+  assert.doesNotMatch(catalog, /Todavía no está conectada a cuentas reales|It is not connected to real accounts yet|Ainda não está conectada a contas reais|Publicación real deshabilitada|Real publishing disabled|Publicação real desativada/);
+  assert.doesNotMatch(catalog, /github\.com\/romicaubarrere\/social-hub/i);
+});

@@ -10,7 +10,7 @@ const copy = {
   es: {
     title: ['De principio a ', 'fin'], sub: 'mi proyecto final de carrera, hecho en equipo, y cuatro productos míos',
     newTab: ' (se abre en una nueva pestaña)', read: 'Leer el caso',
-    demo: 'Pedir una demo', state: 'En desarrollo, con código privado.',
+    demo: 'Pedir una demo', state: 'En desarrollo, con código privado.', socialState: 'En uso desde diciembre de 2026, con código privado.',
     coop: {
       lead: 'Una plataforma para que una cooperativa de vivienda deje de manejarse entre WhatsApp, planillas y papel.',
       body: 'Fuimos tres. Lideré el relevamiento, el prototipo, el producto y la gestión, además del testing manual. Primero escuchamos a los cooperativistas y después construimos.',
@@ -35,7 +35,7 @@ const copy = {
   en: {
     title: ['From start to ', 'finish'], sub: 'my final degree project, built as a team, and four products of my own',
     newTab: ' (opens in a new tab)', read: 'Read the case',
-    demo: 'Ask for a demo', state: 'In development, with private code.',
+    demo: 'Ask for a demo', state: 'In development, with private code.', socialState: 'In use since December 2026, with private code.',
     coop: {
       lead: 'A platform so a housing cooperative no longer has to run on WhatsApp, spreadsheets and paper.',
       body: 'We were a team of three. I led research, prototyping, product and project management, as well as manual testing. We listened to the cooperative’s members first and built afterwards.',
@@ -60,7 +60,7 @@ const copy = {
   pt: {
     title: ['Do começo ao ', 'fim'], sub: 'meu projeto final da graduação, feito em equipe, e quatro produtos meus',
     newTab: ' (abre em uma nova aba)', read: 'Ler o caso',
-    demo: 'Pedir uma demo', state: 'Em desenvolvimento, com código privado.',
+    demo: 'Pedir uma demo', state: 'Em desenvolvimento, com código privado.', socialState: 'Em uso desde dezembro de 2026, com código privado.',
     coop: {
       lead: 'Uma plataforma para que uma cooperativa habitacional deixe de depender de WhatsApp, planilhas e papel.',
       body: 'Éramos três. Liderei a pesquisa, o protótipo, o produto e a gestão, além dos testes manuais. Primeiro ouvimos os cooperativistas e depois construímos.',
@@ -148,7 +148,7 @@ const copy = {
           <h3>{name}</h3>
           <p class="lead">{lead}</p>
           <p>{body}</p>
-          <p class="facts">{copy.state}</p>
+          <p class="facts">{id === 'social-hub' ? copy.socialState : copy.state}</p>
           <div class="piece-links">
             <a class="go" href={`#project=${id}&page=0`}>{copy.read}<span class="sr-only">: {name}</span></a>
             <a href="#contacto">{copy.demo}<span class="sr-only">: {name}</span></a>

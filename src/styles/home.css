@@ -1,5 +1,5 @@
   *{margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:auto;}
   body{background:var(--green-dark);line-height:1.6;overflow-x:hidden;}
   body.modal-open{overflow:hidden;}
   ::selection{background:var(--gold);color:var(--ink);}
@@ -572,7 +572,7 @@
 
 .bm-nav,.bm-close,.bm-close-mobile{position:absolute;z-index:7;border:0;border-radius:50%;background:#fbf3e5;color:var(--ink);cursor:pointer;box-shadow:0 7px 18px #0006}
 .bm-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:26px}
-.bm-nav:disabled{opacity:.48;cursor:default}
+.bm-nav[aria-disabled="true"]{opacity:.48;cursor:default}.bm-nav:focus-visible{opacity:1}
 .bm-nav.prev{left:-45px}.bm-nav.next{right:-45px}
 .bm-close{top:-60px;right:0;width:46px;height:46px;font-size:25px}
 .bm-foot{position:absolute;bottom:-50px;left:0;right:0;text-align:center;color:var(--cream);font:1rem var(--sans);text-shadow:0 2px 9px #0008}
@@ -624,7 +624,7 @@
     .ltag:hover{translate:0 -3px;transform:rotate(-2deg);background:var(--green);color:var(--cream);}
     .spine:hover{translate:0 -38px;transform:rotate(-3deg);}
     .project-brief:hover{background:var(--green-deep);color:var(--cream);transform:translateY(-2px);}
-    .bm-nav:not(:disabled):hover{background:var(--gold);scale:1.08;}
+    .bm-nav:not([aria-disabled="true"]):hover{background:var(--gold);scale:1.08;}
     .bm-close:hover{background:var(--gold);transform:rotate(4deg);scale:1.06;}
   }
 
@@ -633,9 +633,9 @@
   .offers-link:focus-visible{background:var(--cream);translate:0 -3px;transform:rotate(-1deg);}
   .ltag:focus-visible{translate:0 -3px;transform:rotate(-2deg);background:var(--green);color:var(--cream);}
   .spine:focus-visible{translate:0 -30px;transform:rotate(-2deg);}
-  .bm-nav:not(:disabled):focus-visible,.bm-close:focus-visible{background:var(--gold);scale:1.06;}
+  .bm-nav:not([aria-disabled="true"]):focus-visible,.bm-close:focus-visible{background:var(--gold);scale:1.06;}
 
-  .bm-nav:not(:disabled):active,.bm-close:active{translate:0 1px;scale:.98;transition-duration:.06s;}
+  .bm-nav:not([aria-disabled="true"]):active,.bm-close:active{translate:0 1px;scale:.98;transition-duration:.06s;}
 
   @media(prefers-reduced-motion:reduce){
     .bookmodal.open .bookframe,.bookmodal.open .bm-backdrop{animation:none!important;}
@@ -648,7 +648,6 @@
   /* ---------- CTA DE CONTACTO PERSISTENTE ---------- */
   /* Shared styles are imported by PersistentContact. */
 
-  .reveal{opacity:0;transform:translateY(34px) rotate(var(--r,0deg));transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
-  .reveal.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg));}
+  .reveal{opacity:1;transform:rotate(var(--r,0deg));}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition-duration:.001ms!important;}.reveal{opacity:1;transform:none;}}
   :where(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--cream);outline-offset:2px;box-shadow:0 0 0 5px var(--ink);}

@@ -4,6 +4,7 @@ import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
+const quickLinks = { es: ['Casos destacados', 'Descargar CV'], en: ['Featured case studies', 'Download CV'], pt: ['Casos em destaque', 'Baixar currículo'] }[lang];
 const portraitAlt = {es:'Retrato profesional de Romina Caubarrere',en:'Professional portrait of Romina Caubarrere',pt:'Retrato profissional de Romina Caubarrere'}[lang];
 const heroMessage = {
   es: 'Hago muchas preguntas, ordeno lo complejo y convierto decisiones en un plan que el equipo puede ejecutar.',
@@ -54,6 +55,10 @@ const heroMessage = {
           <a class="hero-link primary" href="#proyectos" data-analytics-event="view_projects_click">{copy.heroActions[0]}</a>
           <a class="hero-link" href="#contacto">{copy.heroActions[1]}</a>
         </div>
+        <div class="hero-quick-links">
+          <a href="#de-principio-a-fin">{quickLinks[0]}</a>
+          <a href={sitePath('cv/romina-caubarrere-cv.pdf')} download="romina-caubarrere-cv.pdf" data-analytics-event="contact_cv_download">{quickLinks[1]} <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
 
       <div class="photo-tack">
@@ -75,6 +80,8 @@ const heroMessage = {
 
 <style is:global>
 
+  .hero-quick-links{display:flex;flex-wrap:wrap;gap:0 20px;color:var(--cream)}
+  .hero-quick-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}
   .hero-actions .hero-link{position:relative;isolation:isolate;overflow:visible;border:0;border-radius:7px;background:rgba(22,19,16,.72);box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(250,243,228,.22);transform:rotate(.45deg)}
   .hero-actions .hero-link.primary{background:var(--cream);color:var(--ink);transform:rotate(-.7deg);box-shadow:0 5px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(36,31,24,.12)}
   .hero-actions .hero-link::before{content:"";position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:4px;opacity:.48;pointer-events:none}
