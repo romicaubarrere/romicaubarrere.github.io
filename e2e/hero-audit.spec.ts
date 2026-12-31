@@ -74,3 +74,17 @@ for (const [path] of messages) {
     }
   });
 }
+
+test('el salto a casos destacados es inmediato y el contenido de la home permanece visible sin JS', async ({ browser, page }) => {
+  await page.goto(sitePath(''));
+  await page.locator('.hero-quick-links a').first().click();
+  await expect(page).toHaveURL(/#de-principio-a-fin$/);
+  await expect(page.locator('#de-principio-a-fin .hd')).toHaveCSS('opacity', '1');
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const staticPage = await context.newPage();
+    await staticPage.goto(new URL(sitePath(''), page.url()).href);
+    await expect(staticPage.locator('#proyectos .hd')).toHaveCSS('opacity', '1');
+    await expect(staticPage.locator('#de-principio-a-fin .hd')).toHaveCSS('opacity', '1');
+  } finally { await context.close(); }
+});

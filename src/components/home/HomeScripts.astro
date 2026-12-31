@@ -229,16 +229,8 @@ notePinStatus.textContent=pinned ? 'Nota fijada: '+title+'.' : 'Nota liberada: '
 });
 })();
 
-(function(){
-var els = document.querySelectorAll('.reveal');
-if(reducedMotion){showReveals();return;}
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
-var io = new IntersectionObserver(function(en){
-en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-},{threshold:.14, rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.patch').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms';});
-els.forEach(function(e){io.observe(e);});
-})();
+// Content remains visible without JS and when arriving through an anchor.
+showReveals();
 </script>
 <script>
   import '../../scripts/special-dates.js';

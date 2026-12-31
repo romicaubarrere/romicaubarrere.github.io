@@ -688,8 +688,9 @@ test('el modal de proyectos gestiona el foco como un diálogo accesible', () => 
   assert.match(projectIslandSource, /`\$\{copy\.project\}: \$\{project\.title\}`/);
   assert.match(projectIslandSource, /document\.body\.classList\.toggle\('modal-open', isOpen\)/);
   assert.match(projectIslandSource, /document\.body\.classList\.remove\('modal-open'\)/);
-  assert.match(projectIslandSource, /element\.inert = isOpen/);
-  assert.match(projectIslandSource, /!\(island && element\.contains\(island\)\)/);
+  assert.match(projectIslandSource, /if \(isOpen\) element\.inert = true/);
+  assert.match(projectIslandSource, /branch = branch\.parentElement/);
+  assert.match(projectIslandSource, /element\.inert = wasInert/);
   assert.match(projectIslandSource, /modal\.inert = !isOpen/);
   assert.doesNotMatch(projectIslandSource, /inert=\{isOpen \? undefined : true\}/);
   assert.match(projectIslandSource, /closeRef\.current\?\.focus\(\{ preventScroll: true \}\)/);
@@ -828,8 +829,8 @@ test('las microinteracciones orientan con mouse, teclado y tacto sin sumar JavaS
   assert.match(css, /\.spine:hover\{translate:0 -38px;transform:rotate\(-3deg\);\}/);
   assert.match(css, /\.spine:focus-visible\{translate:0 -30px;transform:rotate\(-2deg\);\}/);
   assert.match(css, /\.open-folder:focus-visible\{background:var\(--green-deep\);translate:0 -3px;/);
-  assert.match(css, /\.bm-nav:not\(:disabled\):focus-visible,\.bm-close:focus-visible\{background:var\(--gold\);/);
-  assert.match(css, /\.bm-nav:not\(:disabled\):active,\.bm-close:active\{translate:0 1px;scale:\.98;/);
+  assert.match(css, /\.bm-nav:not\(\[aria-disabled="true"\]\):focus-visible,\.bm-close:focus-visible\{background:var\(--gold\);/);
+  assert.match(css, /\.bm-nav:not\(\[aria-disabled="true"\]\):active,\.bm-close:active\{translate:0 1px;scale:\.98;/);
   assert.match(css, /\.bookmodal\.open \.bookframe\{animation:book-settle/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?animation:none!important;[\s\S]*?translate:0 0!important;scale:1!important;/);
 
@@ -872,7 +873,8 @@ test('la experiencia respeta la preferencia de movimiento reducido', () => {
   assert.match(html, /reducedMotionQuery\.addEventListener\('change',applyMotionPreference\)/);
   assert.match(html, /if\(reducedMotion\)\{stopParallax\(\);showReveals\(\);\}/);
   assert.match(html, /cancelAnimationFrame\(parallaxFrame\)/);
-  assert.match(html, /if\(reducedMotion\)\{showReveals\(\);return;\}/);
+  assert.match(html, /showReveals\(\);/);
+  assert.doesNotMatch(html, /\.reveal\{opacity:0;/);
   assert.match(
     html,
     /@media\(prefers-reduced-motion:reduce\)\{html\{scroll-behavior:auto;\}[\s\S]*?\.reveal\{opacity:1;transform:none;\}\}/

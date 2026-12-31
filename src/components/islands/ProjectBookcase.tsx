@@ -98,6 +98,8 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const lastFocusRef = useRef<HTMLElement | null>(null);
   const openedFromPageRef = useRef(false);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const prevRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<number | null>(null);
 
   const project = useMemo(() => projects.find((candidate) => candidate.id === currentId) ?? null, [currentId, projects]);
@@ -193,6 +195,14 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
     replaceProjectUrl(project.id, boundedPage);
   }, [isMobile, normalizedPage, pageIndex, pages.length, project, replaceProjectUrl, turn]);
 
+  // CSS ends the visual flip; a timeout completes it if animationend is lost.
+  useEffect(() => {
+    if (!turn) return;
+    if (reducedMotion) { finishTurn(); return; }
+    const timeout = window.setTimeout(finishTurn, 950);
+    return () => window.clearTimeout(timeout);
+  }, [finishTurn, reducedMotion, turn]);
+
   const changePage = useCallback((direction: TurnDirection) => {
     if (!project || turn) return;
     const delta = direction === 'next' ? 1 : -1;
@@ -262,26 +272,21 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
   useEffect(() => {
     const modal = modalRef.current;
     if (!modal) return;
-    const island = modal.closest('astro-island');
-    const bodyElements = Array.from(document.body.children).filter(
-      (element): element is HTMLElement => element instanceof HTMLElement && element.tagName !== 'SCRIPT'
-    );
-    const islandElements = island
-      ? Array.from(island.children).filter(
-          (element): element is HTMLElement => element instanceof HTMLElement && element !== modal
-        )
-      : [];
-
-    for (const element of bodyElements) {
-      if (element !== island && !(island && element.contains(island))) element.inert = isOpen;
+    // Inert every sibling branch up to body, including sections in the same main.
+    // Remember each original state so closing cannot unlock an unrelated control.
+    const previous = new Map<HTMLElement, boolean>();
+    for (let branch: HTMLElement = modal; branch.parentElement && branch !== document.body; branch = branch.parentElement) {
+      for (const element of Array.from(branch.parentElement.children)) {
+        if (!(element instanceof HTMLElement) || element === branch || element.tagName === 'SCRIPT') continue;
+        previous.set(element, element.inert);
+        if (isOpen) element.inert = true;
+      }
     }
-    for (const element of islandElements) element.inert = isOpen;
     modal.inert = !isOpen;
     document.body.classList.toggle('modal-open', isOpen);
 
     return () => {
-      for (const element of bodyElements) element.inert = false;
-      for (const element of islandElements) element.inert = false;
+      for (const [element, wasInert] of previous) element.inert = wasInert;
       modal.inert = true;
       document.body.classList.remove('modal-open');
     };
@@ -291,14 +296,19 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeBook();
-      else if (event.key === 'ArrowRight') changePage('next');
-      else if (event.key === 'ArrowLeft') changePage('prev');
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 'next' : 'prev';
+        // A link on the outgoing page may disappear. Focus a persistent control before turning.
+        if (document.activeElement?.closest('.pg')) (direction === 'next' ? nextRef : prevRef).current?.focus();
+        changePage(direction);
+      }
       else if (event.key === 'Tab') {
         const modal = modalRef.current;
         if (!modal) return;
         const focusable = Array.from(
           modal.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')
-        ).filter((element) => element.offsetParent !== null);
+        ).filter((element) => element.offsetParent !== null && !element.closest('[inert]'));
         if (!focusable.length) {
           event.preventDefault();
           modal.focus();
@@ -309,7 +319,7 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
         if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
           event.preventDefault();
           first.focus();
         }
@@ -460,7 +470,7 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
             <div className="pg pg-right">{project && <Page page={rightPage} project={project} />}</div>
             {project && turn && (
               <div
-                className={`leaf turn-${turn}`}
+                className={`leaf turn-${turn}`} aria-hidden="true" inert
                 onAnimationEnd={(event) => {
                   if (event.currentTarget === event.target) finishTurn();
                 }}
@@ -470,9 +480,9 @@ export default function ProjectBookcase({ lang = 'es', packed }: { lang?: 'es' |
               </div>
             )}
           </div>
-          <button className="bm-nav prev" type="button" aria-label={copy.previous} disabled={previousDisabled || Boolean(turn)} onClick={() => changePage('prev')}>‹</button>
-          <button className="bm-nav next" type="button" aria-label={copy.next} disabled={nextDisabled || Boolean(turn)} onClick={() => changePage('next')}>›</button>
-          <div className="bm-foot"><span>{isMobile ? `${pageIndex + 1} / ${pages.length}` : `${spread + 1} / ${spreadCount}`}</span> · {copy.arrows}</div>
+          <button className="bm-nav prev" type="button" aria-label={copy.previous} aria-disabled={previousDisabled || Boolean(turn)} ref={prevRef} onClick={() => changePage('prev')}>‹</button>
+          <button className="bm-nav next" type="button" aria-label={copy.next} aria-disabled={nextDisabled || Boolean(turn)} ref={nextRef} onClick={() => changePage('next')}>›</button>
+          <div className="bm-foot"><span aria-live="polite" aria-atomic="true">{isMobile ? `${pageIndex + 1} / ${pages.length}` : `${spread + 1} / ${spreadCount}`}</span> · {copy.arrows}</div>
           <button className="bm-close-mobile" type="button" aria-label={copy.close} ref={mobileCloseRef} onClick={() => closeBook()}>{copy.close}</button>
         </div>
       </div>

@@ -99,11 +99,13 @@ test('TC-MOD-008 · cerrar restaura body, inert y foco al disparador', async ({ 
   await expect(page.locator('body')).toHaveClass(/modal-open/);
   await expect(page.locator('#bookmodal')).not.toHaveAttribute('inert', '');
   await expect(projectShelf).toHaveAttribute('inert', '');
+  await expect(page.locator('#de-principio-a-fin')).toHaveAttribute('inert', '');
 
   await page.keyboard.press('Escape');
   await waitClosed(page);
   await expect(trigger).toBeFocused();
   await expect(projectShelf).not.toHaveAttribute('inert', '');
+  await expect(page.locator('#de-principio-a-fin')).not.toHaveAttribute('inert', '');
   await expect(page.locator('#bookmodal')).toHaveAttribute('inert', '');
 });
 
@@ -209,4 +211,32 @@ test('ningún libro del estante corta texto', async ({ page }) => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#bookmodal')).not.toHaveClass(/open/);
   }
+});
+
+test('el giro conserva el foco, excluye la hoja decorativa y anuncia la nueva página', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await openHabitar(page);
+  const next = page.getByRole('button', { name: 'siguiente' });
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.leaf')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.leaf')).toHaveAttribute('inert', '');
+  await expect(next).toBeFocused();
+  await expect(page).toHaveURL(/page=2$/);
+  await expect(next).toBeFocused();
+  await expect(page.locator('.bm-foot [aria-live="polite"]')).toContainText(/^2 \/ /);
+  await page.keyboard.press('Escape');
+  await waitClosed(page);
+});
+
+test('con movimiento reducido el libro avanza sin hoja animada ni perder el foco', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openHabitar(page);
+  const next = page.getByRole('button', { name: 'siguiente' });
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/page=1$/);
+  await expect(page.locator('.leaf')).toHaveCount(0);
+  await expect(next).toBeFocused();
 });

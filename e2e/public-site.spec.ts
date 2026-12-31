@@ -36,7 +36,9 @@ test('las tres portadas conservan secciones, casos interactivos y CV', async ({ 
       await expect(page.locator(`#${id}`), `${home.path} #${id}`).toHaveCount(1);
     }
     await expect(page.locator('.spine')).toHaveCount(15);
-    await expect(page.locator('[data-analytics-event="contact_cv_download"]')).toHaveAttribute('href', 'cv/romina-caubarrere-cv.pdf');
+    await expect(page.locator('#contacto [data-analytics-event="contact_cv_download"]')).toHaveAttribute('href', 'cv/romina-caubarrere-cv.pdf');
+    await expect(page.locator('.hero-quick-links a[download]')).toHaveAttribute('href', sitePath('cv/romina-caubarrere-cv.pdf'));
+    await expect(page.locator('.hero-quick-links a').first()).toHaveAttribute('href', '#de-principio-a-fin');
     await page.locator('.spine[data-book="habitar"]').click();
     await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'false');
     await page.getByRole('button', { name: home.close, exact: true }).first().click();
