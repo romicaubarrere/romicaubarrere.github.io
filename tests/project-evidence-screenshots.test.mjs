@@ -6,7 +6,7 @@ test('capturas reales y de prueba con contexto, localización y tamaño limitado
   const source = await readFile(new URL('../src/data/portfolio-projects.ts', import.meta.url), 'utf8');
   for (const [kind, file, labels] of [
     ['social', 'social-dashboard-20261230.webp', ['Captura real publicada', 'Real screenshot published', 'Captura real publicada em']],
-    ['performance', 'performance-demo-20261231.webp', ['datos ficticios; no mide desempeño real', 'fictional data; not a measure of actual performance', 'dados fictícios; não mede desempenho real']],
+    ['performance', 'performance-demo-20261231.webp', ['datos ficticios; no mide desempeño real', 'fictional data, not actual performance', 'dados fictícios; não mede desempenho real']],
   ]) {
     const img = await readFile(new URL('../public/images/project-evidence/' + file, import.meta.url));
     assert.equal(img.subarray(0, 4).toString(), 'RIFF');
