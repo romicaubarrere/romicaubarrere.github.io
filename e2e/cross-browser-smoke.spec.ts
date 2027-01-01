@@ -117,3 +117,45 @@ test('CROSS-BROWSER · todos los lomos abren mediante clic real', async ({ page 
     await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
   }
 });
+
+
+// Regression: a real screenshot and its context must remain on the same
+// narrow book page. An isolated image would hide the demo-data disclaimer.
+for (const lang of ['es', 'en', 'pt'] as const) {
+  for (const [id, asset] of [
+    ['social-hub', 'social-dashboard-20261230.webp'],
+    ['performance-hub', 'performance-demo-20261231.webp']
+  ] as const) {
+    test(`CROSS-BROWSER · evidencia con epígrafe visible · ${lang} · ${id} · 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 740 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const home = lang === 'es' ? sitePath('') : sitePath(lang + '.html');
+      await page.goto(home + `#project=${id}&page=4`);
+      const modal = page.locator('#bookmodal');
+      await expect(modal).toBeVisible();
+      const image = modal.locator(`img[src$="${asset}"]:visible`).first();
+      const next = modal.locator('.bm-nav.next');
+      for (let turn = 0; turn < 15 && !(await image.isVisible()); turn++) {
+        const footer = modal.locator('.bm-foot');
+        const before = await footer.innerText();
+        if (await next.isDisabled()) break;
+        await next.click();
+        await expect(footer).not.toHaveText(before);
+      }
+      await expect(image).toBeVisible();
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      await expect(image).toHaveAttribute('alt', /.+/);
+      const caption = image.locator('xpath=following-sibling::figcaption');
+      await expect(caption).toBeVisible();
+      await expect(caption.getByRole('link')).toBeVisible();
+      if (id === 'performance-hub') {
+        await expect(caption).toContainText(lang === 'en' ? 'fictional data' : lang === 'pt' ? 'dados fictícios' : 'datos ficticios');
+      }
+      const bounds = await image.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(322);
+    });
+  }
+}
